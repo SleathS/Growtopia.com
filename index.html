@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anarchy Private Server</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #090304;
+      --card-bg: rgba(18, 6, 8, 0.88);
+      --red-primary: #ff1e2d;
+      --red-bright: #ff4d5a;
+      --red-dark: #7a0710;
+      --text-main: #fff5f5;
+      --text-muted: #d9a7ad;
+      --border-red: rgba(255, 30, 45, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* 1. Latar Belakang Jalanan Anak Punk */
+    .punk-alley-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 25%, rgba(255, 25, 40, 0.22), transparent 58%),
+        linear-gradient(180deg, rgba(10, 3, 5, 0.72) 0%, rgba(16, 4, 7, 0.82) 55%, rgba(7, 2, 3, 0.94) 100%);
+    }
+
+    .punk-alley-svg {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.72;
+    }
+
+    /* 2. Kilatan Cahaya Petir Merah di Latar Belakang */
+    #lightning-flash {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 20%, rgba(255, 35, 50, 0.48), rgba(140, 0, 15, 0.22) 65%, transparent 100%);
+      opacity: 0;
+      transition: opacity 0.06s ease-out;
+    }
+
+    #lightning-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* Konten Utama di Tengah */
+    .page-wrapper {
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 16px 56px;
+    }
+
+    .top-logo-box {
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .top-logo-img {
+      max-width: 280px;
+      width: 76vw;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: 10px;
+      box-shadow: 0 0 24px rgba(255, 25, 40, 0.45);
+      border: 1px solid rgba(255, 60, 75, 0.45);
+    }
+
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-red);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow:
+        0 20px 55px rgba(0, 0, 0, 0.85),
+        0 0 35px rgba(255, 20, 35, 0.24);
+      backdrop-filter: blur(8px);
+    }
+
+    /* Banner GIF di Atas Kartu */
+    .hero-gif-banner {
+      position: relative;
+      width: 100%;
+      height: 155px;
+      overflow: hidden;
+      background: #140305;
+      border-bottom: 1px solid rgba(255, 30, 45, 0.35);
+    }
+
+    .hero-gif-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: contrast(1.08) saturate(1.2);
+    }
+
+    .hero-gif-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(12, 3, 5, 0.15) 0%, rgba(18, 5, 7, 0.88) 100%);
+      pointer-events: none;
+    }
+
+    .card-body {
+      padding: 0 20px 26px;
+      text-align: center;
+    }
+
+    .avatar-wrap {
+      width: 96px;
+      height: 96px;
+      margin: -48px auto 12px;
+      position: relative;
+      z-index: 3;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, #ff2a38, #7d0610, #ff6b75);
+      box-shadow: 0 0 25px rgba(255, 30, 45, 0.65);
+    }
+
+    .avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+      background: #1a0508;
+    }
+
+    .server-title {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #ffffff;
+      text-shadow: 0 0 16px rgba(255, 30, 45, 0.7);
+    }
+
+    .server-subtitle {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+      margin-bottom: 22px;
+    }
+
+    /* Tombol dengan Animasi Api 3 Lapis */
+    .btn-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .fire-btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #ffffff;
+      background: linear-gradient(180deg, #3b070c 0%, #1c0306 100%);
+      border: 1.5px solid rgba(255, 65, 50, 0.75);
+      box-shadow:
+        0 6px 18px rgba(0, 0, 0, 0.65),
+        0 4px 16px rgba(255, 75, 0, 0.35),
+        inset 0 1px 0 rgba(255, 190, 120, 0.25);
+      transition: transform 0.18s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+      isolation: isolate;
+    }
+
+    .fire-btn.discord-main {
+      background: linear-gradient(180deg, #990f1d 0%, #4d040c 100%);
+      border-color: #ff4855;
+      font-size: 1.06rem;
+    }
+
+    .fire-btn:hover,
+    .fire-btn:active {
+      transform: translateY(-2px) scale(1.015);
+      border-color: #ffb300;
+      box-shadow:
+        0 8px 24px rgba(255, 61, 0, 0.55),
+        0 0 28px rgba(255, 145, 0, 0.45);
+    }
+
+    .fire-btn-label {
+      position: relative;
+      z-index: 4;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+    }
+
+    /* Wadah SVG Lidah Api 3 Lapis di Bawah Tombol */
+    .fire-svg-layer {
+      position: absolute;
+      left: 4%;
+      right: 4%;
+      bottom: -14px;
+      height: 30px;
+      width: 92%;
+      z-index: -1;
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    .flame-outer {
+      fill: #ff3d00;
+      transform-origin: center bottom;
+      animation: flamePulseOuter 0.95s ease-in-out infinite alternate;
+    }
+
+    .flame-mid {
+      fill: #ff9100;
+      transform-origin: center bottom;
+      animation: flamePulseMid 0.72s ease-in-out infinite alternate-reverse;
+    }
+
+    .flame-core {
+      fill: #ffd54f;
+      transform-origin: center bottom;
+      animation: flamePulseCore 0.55s ease-in-out infinite alternate;
+    }
+
+    .flame-spark {
+      fill: #ff6d00;
+      animation: sparkRise 1.35s ease-out infinite;
+    }
+
+    .flame-spark:nth-child(even) {
+      fill: #ffab00;
+      animation-duration: 1.05s;
+      animation-delay: 0.35s;
+    }
+
+    .fire-btn:hover .flame-outer,
+    .fire-btn:active .flame-outer {
+      transform: scaleY(1.28) scaleX(1.04);
+    }
+
+    .fire-btn:hover .flame-mid,
+    .fire-btn:active .flame-mid {
+      transform: scaleY(1.32);
+    }
+
+    @keyframes flamePulseOuter {
+      0% { transform: scaleY(0.86) skewX(-2deg); }
+      50% { transform: scaleY(1.08) skewX(2deg); }
+      100% { transform: scaleY(0.94) skewX(-1.5deg); }
+    }
+
+    @keyframes flamePulseMid {
+      0% { transform: scaleY(0.82) skewX(2deg); }
+      100% { transform: scaleY(1.14) skewX(-2deg); }
+    }
+
+    @keyframes flamePulseCore {
+      0% { transform: scaleY(0.85); }
+      100% { transform: scaleY(1.15); }
+    }
+
+    @keyframes sparkRise {
+      0% {
+        opacity: 0.95;
+        transform: translateY(0px) scale(1);
+      }
+      70% {
+        opacity: 0.85;
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-16px) scale(0.35);
+      }
+    }
+
+    /* 3. Hujan di Lapisan Paling Depan */
+    #rain-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 40;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- Latar Belakang Jalanan Anak Punk -->
+  <div class="punk-alley-bg"></div>
+  <svg class="punk-alley-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="1440" height="900" fill="#0d0406" />
+    <!-- Gedung & Tembok Bata Kiri -->
+    <polygon points="0,0 440,180 440,720 0,900" fill="#18080b" />
+    <line x1="0" y1="120" x2="440" y2="240" stroke="#2a0d12" stroke-width="2" />
+    <line x1="0" y1="260" x2="440" y2="340" stroke="#2a0d12" stroke-width="2" />
+    <line x1="0" y1="420" x2="440" y2="460" stroke="#2a0d12" stroke-width="2" />
+    <!-- Gedung & Tembok Bata Kanan -->
+    <polygon points="1440,0 1000,180 1000,720 1440,900" fill="#15070a" />
+    <line x1="1440" y1="130" x2="1000" y2="245" stroke="#280c11" stroke-width="2" />
+    <line x1="1440" y1="290" x2="1000" y2="360" stroke="#280c11" stroke-width="2" />
+    <!-- Jalanan Aspal Gelap -->
+    <polygon points="0,900 440,720 1000,720 1440,900" fill="#090304" />
+    <line x1="720" y1="720" x2="720" y2="900" stroke="#ff1e2d" stroke-opacity="0.22" stroke-width="3" stroke-dasharray="18 16" />
+    <!-- Grafiti Simbol Anarchy Merah di Tembok Kiri -->
+    <g transform="translate(135, 430)" stroke="#ff1e2d" stroke-opacity="0.34" stroke-width="6" fill="none">
+      <circle cx="0" cy="0" r="56" />
+      <polygon points="0,-68 -52,44 52,44" />
+      <line x1="-64" y1="16" x2="64" y2="16" />
+    </g>
+    <!-- Pagar Kawat / Besi & Tong Sampah Jalanan -->
+    <g stroke="#2d1015" stroke-width="2" opacity="0.7">
+      <line x1="1020" y1="450" x2="1020" y2="725" />
+      <line x1="1080" y1="470" x2="1080" y2="725" />
+      <line x1="1140" y1="490" x2="1140" y2="725" />
+      <line x1="1200" y1="510" x2="1200" y2="725" />
+      <line x1="1000" y1="520" x2="1240" y2="570" />
+      <line x1="1000" y1="620" x2="1240" y2="655" />
+    </g>
+    <!-- Tong Sampah Kiri -->
+    <g transform="translate(275, 620)">
+      <rect x="-34" y="0" width="68" height="86" rx="5" fill="#1d090d" stroke="#3a1219" stroke-width="2" />
+      <line x1="-34" y1="22" x2="34" y2="22" stroke="#3a1219" stroke-width="3" />
+      <line x1="-34" y1="58" x2="34" y2="58" stroke="#3a1219" stroke-width="3" />
+      <circle cx="0" cy="40" r="14" stroke="#ff1e2d" stroke-opacity="0.3" stroke-width="2.5" fill="none" />
+    </g>
+    <!-- Lampu Jalan Merah Pudar -->
+    <circle cx="455" cy="255" r="75" fill="#ff1e2d" opacity="0.08" />
+    <circle cx="985" cy="255" r="75" fill="#ff1e2d" opacity="0.08" />
+  </svg>
+
+  <!-- Kilatan Cahaya & Sambaran Petir Merah di Belakang -->
+  <div id="lightning-flash"></div>
+  <canvas id="lightning-canvas"></canvas>
+
+  <!-- Konten Utama -->
+  <main class="page-wrapper">
+    <div class="top-logo-box">
+      <img src="logo.jpg" alt="Logo Anarchy" class="top-logo-img" />
+    </div>
+
+    <section class="card">
+      <div class="hero-gif-banner">
+        <img src="anarchy.gif" alt="Anarchy GIF Banner" />
+        <div class="hero-gif-overlay"></div>
+      </div>
+
+      <div class="card-body">
+        <div class="avatar-wrap">
+          <img src="banner.jpg" alt="Anarchy Private Server" />
+        </div>
+
+        <h1 class="server-title">Anarchy Private Server</h1>
+        <p class="server-subtitle">Akses Cepat Server, Client &amp; Komunitas Resmi</p>
+
+        <div class="btn-list">
+          <a href="https://discord.gg/NtaNdqtSAz" target="_blank" rel="noopener noreferrer" class="fire-btn discord-main">
+            <span class="fire-btn-label">Join Discord Anarchy</span>
+          </a>
+
+          <a href="https://discord.gg/NtaNdqtSAz" target="_blank" rel="noopener noreferrer" class="fire-btn">
+            <span class="fire-btn-label">Download APK</span>
+          </a>
+
+          <a href="https://discord.gg/NtaNdqtSAz" target="_blank" rel="noopener noreferrer" class="fire-btn">
+            <span class="fire-btn-label">Link Host</span>
+          </a>
+
+          <a href="https://discord.gg/NtaNdqtSAz" target="_blank" rel="noopener noreferrer" class="fire-btn">
+            <span class="fire-btn-label">Link Power Tunnel</span>
+          </a>
+
+          <a href="https://discord.gg/NtaNdqtSAz" target="_blank" rel="noopener noreferrer" class="fire-btn">
+            <span class="fire-btn-label">Link Surge / iOS</span>
+          </a>
+
+          <a href="https://discord.gg/NtaNdqtSAz" target="_blank" rel="noopener noreferrer" class="fire-btn">
+            <span class="fire-btn-label">Link V - Host</span>
+          </a>
+
+          <a href="https://discord.gg/NtaNdqtSAz" target="_blank" rel="noopener noreferrer" class="fire-btn">
+            <span class="fire-btn-label">Link Windows / PC</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Hujan di Lapisan Paling Depan -->
+  <canvas id="rain-canvas"></canvas>
+
+  <script>
+    // Pasang SVG Lidah Api 3 Lapis ke Setiap Tombol
+    document.querySelectorAll('.fire-btn').forEach((btn) => {
+      const svgNS = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(svgNS, 'svg');
+      svg.setAttribute('viewBox', '0 0 360 44');
+      svg.setAttribute('class', 'fire-svg-layer');
+      svg.setAttribute('aria-hidden', 'true');
+
+      const outerPath = document.createElementNS(svgNS, 'path');
+      outerPath.setAttribute('class', 'flame-outer');
+      outerPath.setAttribute(
+        'd',
+        'M8,38 L16,14 L26,25 L38,6 L50,23 L64,10 L78,26 L92,4 L106,24 L120,12 L134,27 L148,5 L162,25 L176,9 L190,26 L204,4 L218,24 L232,11 L246,27 L260,6 L274,24 L288,12 L302,26 L316,7 L330,25 L344,13 L352,38 Z'
+      );
+
+      const midPath = document.createElementNS(svgNS, 'path');
+      midPath.setAttribute('class', 'flame-mid');
+      midPath.setAttribute(
+        'd',
+        'M18,39 L28,20 L40,30 L54,14 L68,30 L84,13 L98,31 L114,15 L128,31 L144,12 L158,31 L174,16 L188,31 L204,13 L218,31 L234,15 L248,31 L264,13 L278,30 L294,16 L308,31 L324,14 L338,39 Z'
+      );
+
+      const corePath = document.createElementNS(svgNS, 'path');
+      corePath.setAttribute('class', 'flame-core');
+      corePath.setAttribute(
+        'd',
+        'M32,40 L46,26 L62,34 L82,22 L102,35 L124,23 L146,35 L168,22 L190,35 L212,23 L234,35 L256,22 L278,35 L298,24 L318,40 Z'
+      );
+
+      const sparks = [
+        { cx: 42, cy: 8, r: 2.3 },
+        { cx: 94, cy: 6, r: 2.6 },
+        { cx: 150, cy: 7, r: 2.2 },
+        { cx: 206, cy: 6, r: 2.7 },
+        { cx: 262, cy: 8, r: 2.2 },
+        { cx: 316, cy: 9, r: 2.4 }
+      ];
+
+      svg.appendChild(outerPath);
+      svg.appendChild(midPath);
+      svg.appendChild(corePath);
+
+      sparks.forEach((s) => {
+        const circle = document.createElementNS(svgNS, 'circle');
+        circle.setAttribute('class', 'flame-spark');
+        circle.setAttribute('cx', s.cx);
+        circle.setAttribute('cy', s.cy);
+        circle.setAttribute('r', s.r);
+        svg.appendChild(circle);
+      });
+
+      btn.appendChild(svg);
+    });
+
+    // Canvas Hujan (Depan) & Petir Merah (Belakang)
+    const rainCanvas = document.getElementById('rain-canvas');
+    const rainCtx = rainCanvas.getContext('2d');
+    const lightningCanvas = document.getElementById('lightning-canvas');
+    const lightningCtx = lightningCanvas.getContext('2d');
+    const flashEl = document.getElementById('lightning-flash');
+
+    let width = 0;
+    let height = 0;
+    let drops = [];
+    let bolts = [];
+
+    function resizeCanvas() {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      rainCanvas.width = width;
+      rainCanvas.height = height;
+      lightningCanvas.width = width;
+      lightningCanvas.height = height;
+
+      const count = Math.min(220, Math.floor((width * height) / 6500));
+      drops = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        len: 12 + Math.random() * 18,
+        speedY: 11 + Math.random() * 10,
+        speedX: -1.6 - Math.random() * 1.4,
+        alpha: 0.25 + Math.random() * 0.45
+      }));
+    }
+
+    function createLightningBolt() {
+      const startX = width * (0.15 + Math.random() * 0.7);
+      let x = startX;
+      let y = 0;
+      const segments = [];
+
+      while (y < height * 0.78) {
+        const nextX = x + (Math.random() - 0.5) * 70;
+        const nextY = y + 24 + Math.random() * 34;
+        segments.push({ x1: x, y1: y, x2: nextX, y2: nextY });
+
+        if (Math.random() < 0.32) {
+          let bx = nextX;
+          let by = nextY;
+          for (let i = 0; i < 4; i++) {
+            const branchX = bx + (Math.random() - 0.5) * 55;
+            const branchY = by + 18 + Math.random() * 24;
+            segments.push({
+              x1: bx,
+              y1: by,
+              x2: branchX,
+              y2: branchY,
+              isBranch: true
+            });
+            bx = branchX;
+            by = branchY;
+          }
+        }
+
+        x = nextX;
+        y = nextY;
+      }
+
+      bolts.push({
+        segments,
+        life: 1,
+        decay: 0.07 + Math.random() * 0.05
+      });
+
+      flashEl.style.opacity = '0.85';
+      setTimeout(() => {
+        flashEl.style.opacity = '0.2';
+      }, 65);
+      setTimeout(() => {
+        flashEl.style.opacity = '0.65';
+      }, 130);
+      setTimeout(() => {
+        flashEl.style.opacity = '0';
+      }, 220);
+    }
+
+    function drawLightning() {
+      lightningCtx.clearRect(0, 0, width, height);
+
+      for (let i = bolts.length - 1; i >= 0; i--) {
+        const bolt = bolts[i];
+        lightningCtx.save();
+        lightningCtx.globalAlpha = Math.max(0, bolt.life);
+
+        bolt.segments.forEach((seg) => {
+          lightningCtx.beginPath();
+          lightningCtx.moveTo(seg.x1, seg.y1);
+          lightningCtx.lineTo(seg.x2, seg.y2);
+          lightningCtx.strokeStyle = seg.isBranch ? 'rgba(255, 50, 70, 0.7)' : 'rgba(255, 25, 45, 0.95)';
+          lightningCtx.lineWidth = seg.isBranch ? 1.5 : 3.2;
+          lightningCtx.shadowColor = '#ff1e2d';
+          lightningCtx.shadowBlur = 18;
+          lightningCtx.stroke();
+        });
+
+        lightningCtx.restore();
+        bolt.life -= bolt.decay;
+        if (bolt.life <= 0) {
+          bolts.splice(i, 1);
+        }
+      }
+
+      if (Math.random() < 0.008) {
+        createLightningBolt();
+      }
+    }
+
+    function drawRain() {
+      rainCtx.clearRect(0, 0, width, height);
+      rainCtx.lineCap = 'round';
+
+      for (let i = 0; i < drops.length; i++) {
+        const d = drops[i];
+        rainCtx.beginPath();
+        rainCtx.moveTo(d.x, d.y);
+        rainCtx.lineTo(d.x + d.speedX * 1.4, d.y + d.len);
+        rainCtx.strokeStyle = `rgba(255, 190, 195, ${d.alpha})`;
+        rainCtx.lineWidth = 1.25;
+        rainCtx.stroke();
+
+        d.x += d.speedX;
+        d.y += d.speedY;
+
+        if (d.y > height) {
+          d.y = -d.len;
+          d.x = Math.random() * (width + 120);
+        }
+        if (d.x < -20) {
+          d.x = width + 20;
+        }
+      }
+    }
+
+    function animate() {
+      drawLightning();
+      drawRain();
+      requestAnimationFrame(animate);
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+    setTimeout(createLightningBolt, 500);
+    animate();
+  </script>
+</body>
+</html>
