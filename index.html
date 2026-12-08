@@ -10,13 +10,14 @@
   <style>
     :root {
       --bg-dark: #090304;
-      --card-bg: rgba(18, 6, 8, 0.88);
+      --panel-bg: rgba(18, 6, 8, 0.9);
+      --panel-soft: rgba(34, 9, 13, 0.85);
       --red-primary: #ff1e2d;
-      --red-bright: #ff4d5a;
-      --red-dark: #7a0710;
-      --text-main: #fff5f5;
-      --text-muted: #d9a7ad;
-      --border-red: rgba(255, 30, 45, 0.45);
+      --red-bright: #ff525e;
+      --red-deep: #6b060e;
+      --text-main: #fff6f6;
+      --text-muted: #dcb0b6;
+      --border-red: rgba(255, 35, 50, 0.45);
     }
 
     * {
@@ -41,7 +42,7 @@
       z-index: 0;
       pointer-events: none;
       background:
-        radial-gradient(circle at 50% 25%, rgba(255, 25, 40, 0.22), transparent 58%),
+        radial-gradient(circle at 50% 18%, rgba(255, 25, 40, 0.24), transparent 58%),
         linear-gradient(180deg, rgba(10, 3, 5, 0.72) 0%, rgba(16, 4, 7, 0.82) 55%, rgba(7, 2, 3, 0.94) 100%);
     }
 
@@ -76,55 +77,115 @@
       pointer-events: none;
     }
 
-    /* Konten Utama di Tengah */
-    .page-wrapper {
+    /* Topbar Gaya Official Game Portal */
+    .gt-topbar {
       position: relative;
-      z-index: 10;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 28px 16px 56px;
-    }
-
-    .top-logo-box {
-      margin-bottom: 16px;
-      text-align: center;
-    }
-
-    .top-logo-img {
-      max-width: 280px;
-      width: 76vw;
-      height: auto;
-      display: block;
-      margin: 0 auto;
-      border-radius: 10px;
-      box-shadow: 0 0 24px rgba(255, 25, 40, 0.45);
-      border: 1px solid rgba(255, 60, 75, 0.45);
-    }
-
-    .card {
+      z-index: 15;
       width: 100%;
-      max-width: 440px;
-      background: var(--card-bg);
-      border: 1px solid var(--border-red);
-      border-radius: 22px;
-      overflow: hidden;
-      box-shadow:
-        0 20px 55px rgba(0, 0, 0, 0.85),
-        0 0 35px rgba(255, 20, 35, 0.24);
+      background: rgba(14, 4, 6, 0.92);
+      border-bottom: 2px solid rgba(255, 30, 45, 0.5);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.75);
       backdrop-filter: blur(8px);
     }
 
-    /* Banner GIF di Atas Kartu */
+    .gt-topbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .gt-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #ffffff;
+    }
+
+    .gt-brand-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #ff3846;
+      box-shadow: 0 0 12px rgba(255, 30, 45, 0.6);
+    }
+
+    .gt-brand-name {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .gt-status-pill {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #ffd6da;
+      background: rgba(255, 30, 45, 0.18);
+      border: 1px solid rgba(255, 65, 80, 0.55);
+      border-radius: 999px;
+      padding: 5px 11px;
+    }
+
+    /* Konten Utama Gaya Portal Growtopia */
+    .page-wrapper {
+      position: relative;
+      z-index: 10;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+
+    .top-banner-strip {
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto 16px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1.5px solid var(--border-red);
+      box-shadow: 0 0 24px rgba(255, 25, 40, 0.35);
+      background: #140406;
+    }
+
+    .top-banner-img {
+      width: 100%;
+      height: auto;
+      max-height: 115px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .portal-card {
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      background: var(--panel-bg);
+      border: 1.5px solid var(--border-red);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow:
+        0 20px 55px rgba(0, 0, 0, 0.85),
+        0 0 36px rgba(255, 20, 35, 0.25);
+      backdrop-filter: blur(8px);
+    }
+
+    /* Hero Banner GIF */
     .hero-gif-banner {
       position: relative;
       width: 100%;
-      height: 155px;
+      height: 165px;
       overflow: hidden;
       background: #140305;
-      border-bottom: 1px solid rgba(255, 30, 45, 0.35);
+      border-bottom: 1.5px solid rgba(255, 30, 45, 0.4);
     }
 
     .hero-gif-banner img {
@@ -138,28 +199,28 @@
     .hero-gif-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(12, 3, 5, 0.15) 0%, rgba(18, 5, 7, 0.88) 100%);
+      background: linear-gradient(180deg, rgba(12, 3, 5, 0.12) 0%, rgba(18, 5, 7, 0.9) 100%);
       pointer-events: none;
     }
 
-    .card-body {
-      padding: 0 20px 28px;
+    .portal-body {
+      padding: 0 20px 26px;
       text-align: center;
     }
 
-    .avatar-wrap {
-      width: 96px;
-      height: 96px;
-      margin: -48px auto 12px;
+    .avatar-circle {
+      width: 98px;
+      height: 98px;
+      margin: -49px auto 12px;
       position: relative;
       z-index: 3;
       border-radius: 50%;
       padding: 3px;
-      background: linear-gradient(135deg, #ff2a38, #7d0610, #ff6b75);
-      box-shadow: 0 0 25px rgba(255, 30, 45, 0.65);
+      background: linear-gradient(135deg, #ff3342, #7a0610, #ff7a84);
+      box-shadow: 0 0 26px rgba(255, 30, 45, 0.7);
     }
 
-    .avatar-wrap img {
+    .avatar-circle img {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -168,164 +229,174 @@
       background: #1a0508;
     }
 
-    .server-title {
+    .portal-title {
       font-family: 'Chakra Petch', sans-serif;
-      font-size: 1.65rem;
+      font-size: 1.7rem;
       font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
       color: #ffffff;
-      text-shadow: 0 0 16px rgba(255, 30, 45, 0.7);
+      text-shadow: 0 0 16px rgba(255, 30, 45, 0.65);
     }
 
-    .server-subtitle {
-      font-size: 0.85rem;
+    .portal-subtitle {
+      font-size: 0.86rem;
       color: var(--text-muted);
       margin-top: 4px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
-    /* Tombol dengan Aura Api & Bara Api Melayang */
-    .btn-list {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
+    .section-tag {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #ff8a93;
+      background: var(--panel-soft);
+      border: 1px solid rgba(255, 35, 50, 0.35);
+      border-radius: 8px;
+      padding: 6px 12px;
+      margin-bottom: 14px;
+      display: inline-block;
     }
 
-    .fire-btn {
+    /* Tombol dengan Efek Cahaya Geser Mengkilap (Glossy Shimmer) */
+    .btn-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 520px) {
+      .btn-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .gloss-btn.discord-featured {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .gloss-btn {
       position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
       width: 100%;
-      padding: 14px 18px;
+      padding: 14px 16px;
       border-radius: 12px;
+      overflow: hidden;
       text-decoration: none;
       font-family: 'Chakra Petch', sans-serif;
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
       color: #ffffff;
-      background: linear-gradient(180deg, #4a070e 0%, #1d0306 100%);
-      border: 1.5px solid rgba(255, 70, 50, 0.85);
+      background: linear-gradient(180deg, #4b070e 0%, #1d0306 100%);
+      border: 1.5px solid rgba(255, 65, 80, 0.75);
       box-shadow:
-        0 0 18px rgba(255, 45, 0, 0.55),
-        0 0 34px rgba(255, 110, 0, 0.28),
-        inset 0 0 16px rgba(255, 90, 20, 0.35);
-      animation: fireGlowPulse 1.6s ease-in-out infinite alternate;
-      transition: transform 0.18s ease, box-shadow 0.22s ease, border-color 0.22s ease;
-      isolation: isolate;
+        0 6px 16px rgba(0, 0, 0, 0.65),
+        0 0 14px rgba(255, 30, 45, 0.25),
+        inset 0 1px 0 rgba(255, 220, 225, 0.32);
+      transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .fire-btn.discord-main {
-      background: linear-gradient(180deg, #a80e1e 0%, #4d040c 100%);
-      border-color: #ff525e;
+    .gloss-btn.discord-featured {
+      background: linear-gradient(180deg, #b50e1f 0%, #56040d 100%);
+      border-color: #ff616d;
       font-size: 1.06rem;
+      padding: 15px 18px;
+      box-shadow:
+        0 8px 22px rgba(0, 0, 0, 0.7),
+        0 0 22px rgba(255, 35, 50, 0.45),
+        inset 0 1px 0 rgba(255, 235, 238, 0.45);
     }
 
-    /* Lidah cahaya api di sisi atas & bawah tombol */
-    .fire-btn::before {
+    /* Cahaya Geser Mengkilap */
+    .gloss-btn::before {
       content: '';
       position: absolute;
-      inset: -5px -3px;
-      border-radius: 15px;
-      background:
-        radial-gradient(circle at 18% 0%, rgba(255, 190, 50, 0.65), transparent 36%),
-        radial-gradient(circle at 50% 0%, rgba(255, 80, 10, 0.75), transparent 42%),
-        radial-gradient(circle at 82% 0%, rgba(255, 175, 40, 0.65), transparent 36%),
-        radial-gradient(circle at 30% 100%, rgba(255, 60, 10, 0.7), transparent 40%),
-        radial-gradient(circle at 72% 100%, rgba(255, 150, 20, 0.65), transparent 38%);
-      filter: blur(7px);
-      z-index: -1;
+      top: -25%;
+      left: -85%;
+      width: 55%;
+      height: 150%;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.08) 25%,
+        rgba(255, 235, 238, 0.55) 50%,
+        rgba(255, 255, 255, 0.08) 75%,
+        transparent 100%
+      );
+      transform: skewX(-24deg);
+      animation: shineSlide 3.4s ease-in-out infinite;
       pointer-events: none;
-      animation: fireTongueShift 1.1s ease-in-out infinite alternate;
     }
 
-    .fire-btn:hover,
-    .fire-btn:active {
-      transform: translateY(-2px) scale(1.018);
-      border-color: #ffca28;
+    .gloss-btn:nth-child(2)::before { animation-delay: 0.45s; }
+    .gloss-btn:nth-child(3)::before { animation-delay: 0.9s; }
+    .gloss-btn:nth-child(4)::before { animation-delay: 1.35s; }
+    .gloss-btn:nth-child(5)::before { animation-delay: 1.8s; }
+    .gloss-btn:nth-child(6)::before { animation-delay: 2.25s; }
+    .gloss-btn:nth-child(7)::before { animation-delay: 2.7s; }
+
+    .gloss-btn:hover,
+    .gloss-btn:active {
+      transform: translateY(-2px);
+      border-color: #ff9aa2;
       box-shadow:
-        0 0 24px rgba(255, 85, 0, 0.85),
-        0 0 46px rgba(255, 165, 0, 0.55),
-        inset 0 0 22px rgba(255, 140, 30, 0.5);
+        0 10px 24px rgba(0, 0, 0, 0.78),
+        0 0 26px rgba(255, 55, 70, 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.55);
     }
 
-    .fire-btn:hover::before,
-    .fire-btn:active::before {
-      inset: -8px -5px;
-      filter: blur(9px);
+    .gloss-btn:hover::before,
+    .gloss-btn:active::before {
+      animation: shineSlideFast 0.85s ease-out forwards;
     }
 
-    .fire-btn-label {
+    .gloss-btn-text {
       position: relative;
-      z-index: 3;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
-    }
-
-    /* Partikel Bara Api Melayang Naik */
-    .fire-embers {
-      position: absolute;
-      inset: -14px 0 0 0;
-      pointer-events: none;
-      overflow: visible;
       z-index: 2;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
     }
 
-    .fire-ember {
-      position: absolute;
-      bottom: 4px;
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: radial-gradient(circle, #fff59d 0%, #ff9100 55%, #ff2a00 100%);
-      box-shadow: 0 0 8px #ff6d00;
-      opacity: 0;
-      animation: emberFloat var(--dur, 1.5s) ease-out var(--delay, 0s) infinite;
-    }
-
-    @keyframes fireGlowPulse {
+    @keyframes shineSlide {
       0% {
-        box-shadow:
-          0 0 14px rgba(255, 35, 0, 0.45),
-          0 0 28px rgba(255, 90, 0, 0.22),
-          inset 0 0 12px rgba(255, 70, 15, 0.28);
-      }
-      100% {
-        box-shadow:
-          0 0 24px rgba(255, 75, 0, 0.8),
-          0 0 42px rgba(255, 150, 0, 0.42),
-          inset 0 0 18px rgba(255, 120, 25, 0.45);
-      }
-    }
-
-    @keyframes fireTongueShift {
-      0% {
-        opacity: 0.78;
-        transform: scaleX(0.98) translateY(0px);
-      }
-      100% {
-        opacity: 1;
-        transform: scaleX(1.02) translateY(-2px);
-      }
-    }
-
-    @keyframes emberFloat {
-      0% {
+        left: -85%;
         opacity: 0;
-        transform: translate(0, 4px) scale(0.6);
       }
-      20% {
+      18% {
+        opacity: 1;
+      }
+      45% {
+        left: 135%;
         opacity: 0.95;
       }
-      80% {
-        opacity: 0.75;
+      100% {
+        left: 135%;
+        opacity: 0;
+      }
+    }
+
+    @keyframes shineSlideFast {
+      0% {
+        left: -85%;
+        opacity: 0.9;
       }
       100% {
+        left: 135%;
         opacity: 0;
-        transform: translate(var(--drift, 8px), -26px) scale(0.2);
       }
+    }
+
+    .portal-footer {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 40, 55, 0.25);
+      font-size: 0.75rem;
+      color: var(--text-muted);
     }
 
     /* 3. Hujan di Lapisan Paling Depan */
@@ -387,55 +458,72 @@
   <div id="lightning-flash"></div>
   <canvas id="lightning-canvas"></canvas>
 
+  <!-- Topbar Portal -->
+  <header class="gt-topbar">
+    <div class="gt-topbar-inner">
+      <a href="https://discord.gg/NtaNdqtSAz" target="_blank" rel="noopener noreferrer" class="gt-brand">
+        <img src="logo.jpg" alt="Logo Anarchy" class="gt-brand-avatar" />
+        <span class="gt-brand-name">Anarchy PS Portal</span>
+      </a>
+      <span class="gt-status-pill">Server Portal</span>
+    </div>
+  </header>
+
   <!-- Konten Utama -->
   <main class="page-wrapper">
-    <div class="top-logo-box">
-      <img src="banner.jpg" alt="Banner Anarchy" class="top-logo-img" />
+    <div class="top-banner-strip">
+      <img src="banner.jpg" alt="Banner Anarchy" class="top-banner-img" />
     </div>
 
-    <section class="card">
+    <section class="portal-card">
       <div class="hero-gif-banner">
         <img src="anarchy.gif" alt="Anarchy GIF Banner" />
         <div class="hero-gif-overlay"></div>
       </div>
 
-      <div class="card-body">
-        <div class="avatar-wrap">
+      <div class="portal-body">
+        <div class="avatar-circle">
           <img src="logo.jpg" alt="Logo Anarchy Private Server" />
         </div>
 
-        <h1 class="server-title">Anarchy Private Server</h1>
-        <p class="server-subtitle">Akses Cepat Server, Client &amp; Komunitas Resmi</p>
+        <h1 class="portal-title">Anarchy Private Server</h1>
+        <p class="portal-subtitle">Akses Cepat Server, Client &amp; Komunitas Resmi</p>
 
-        <div class="btn-list">
-          <a href="https://discord.gg/NtaNdqtSAz" target="_blank" rel="noopener noreferrer" class="fire-btn discord-main">
-            <span class="fire-btn-label">Join Discord Anarchy</span>
+        <div class="section-tag">Download &amp; Koneksi Server</div>
+
+        <div class="btn-grid">
+          <a href="https://discord.gg/NtaNdqtSAz" target="_blank" rel="noopener noreferrer" class="gloss-btn discord-featured">
+            <span class="gloss-btn-text">Join Discord Anarchy</span>
           </a>
 
-          <a href="https://discord.gg/NtaNdqtSAz" target="_blank" rel="noopener noreferrer" class="fire-btn">
-            <span class="fire-btn-label">Download APK</span>
+          <a href="https://discord.gg/NtaNdqtSAz" target="_blank" rel="noopener noreferrer" class="gloss-btn">
+            <span class="gloss-btn-text">Download APK</span>
           </a>
 
-          <a href="https://discord.gg/NtaNdqtSAz" target="_blank" rel="noopener noreferrer" class="fire-btn">
-            <span class="fire-btn-label">Link Host</span>
+          <a href="https://discord.gg/NtaNdqtSAz" target="_blank" rel="noopener noreferrer" class="gloss-btn">
+            <span class="gloss-btn-text">Link Host</span>
           </a>
 
-          <a href="https://discord.gg/NtaNdqtSAz" target="_blank" rel="noopener noreferrer" class="fire-btn">
-            <span class="fire-btn-label">Link Power Tunnel</span>
+          <a href="https://discord.gg/NtaNdqtSAz" target="_blank" rel="noopener noreferrer" class="gloss-btn">
+            <span class="gloss-btn-text">Link Power Tunnel</span>
           </a>
 
-          <a href="https://discord.gg/NtaNdqtSAz" target="_blank" rel="noopener noreferrer" class="fire-btn">
-            <span class="fire-btn-label">Link Surge / iOS</span>
+          <a href="https://discord.gg/NtaNdqtSAz" target="_blank" rel="noopener noreferrer" class="gloss-btn">
+            <span class="gloss-btn-text">Link Surge / iOS</span>
           </a>
 
-          <a href="https://discord.gg/NtaNdqtSAz" target="_blank" rel="noopener noreferrer" class="fire-btn">
-            <span class="fire-btn-label">Link V - Host</span>
+          <a href="https://discord.gg/NtaNdqtSAz" target="_blank" rel="noopener noreferrer" class="gloss-btn">
+            <span class="gloss-btn-text">Link V - Host</span>
           </a>
 
-          <a href="https://discord.gg/NtaNdqtSAz" target="_blank" rel="noopener noreferrer" class="fire-btn">
-            <span class="fire-btn-label">Link Windows / PC</span>
+          <a href="https://discord.gg/NtaNdqtSAz" target="_blank" rel="noopener noreferrer" class="gloss-btn">
+            <span class="gloss-btn-text">Link Windows / PC</span>
           </a>
         </div>
+
+        <footer class="portal-footer">
+          Anarchy Private Server &bull; Portal Komunitas &amp; Akses Client
+        </footer>
       </div>
     </section>
   </main>
@@ -444,26 +532,6 @@
   <canvas id="rain-canvas"></canvas>
 
   <script>
-    // Tambahkan Partikel Bara Api Melayang di Setiap Tombol
-    document.querySelectorAll('.fire-btn').forEach((btn) => {
-      const emberBox = document.createElement('span');
-      emberBox.className = 'fire-embers';
-      emberBox.setAttribute('aria-hidden', 'true');
-
-      const positions = [10, 22, 35, 48, 62, 75, 88];
-      positions.forEach((leftPct, idx) => {
-        const ember = document.createElement('span');
-        ember.className = 'fire-ember';
-        ember.style.left = `${leftPct}%`;
-        ember.style.setProperty('--dur', `${1.25 + (idx % 4) * 0.25}s`);
-        ember.style.setProperty('--delay', `${(idx * 0.22) % 1.1}s`);
-        ember.style.setProperty('--drift', `${(idx % 2 === 0 ? 1 : -1) * (5 + (idx % 3) * 4)}px`);
-        emberBox.appendChild(ember);
-      });
-
-      btn.appendChild(emberBox);
-    });
-
     // Canvas Hujan (Depan) & Petir Merah (Belakang)
     const rainCanvas = document.getElementById('rain-canvas');
     const rainCtx = rainCanvas.getContext('2d');
