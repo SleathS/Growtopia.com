@@ -3,21 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Anarchy Private Server</title>
+  <title>Anarchy Private Server — Red Game Portal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-dark: #090304;
-      --panel-bg: rgba(18, 6, 8, 0.9);
-      --panel-soft: rgba(34, 9, 13, 0.85);
-      --red-primary: #ff1e2d;
-      --red-bright: #ff525e;
-      --red-deep: #6b060e;
-      --text-main: #fff6f6;
-      --text-muted: #dcb0b6;
-      --border-red: rgba(255, 35, 50, 0.45);
+      --bg-base: #090203;
+      --surface-dark: rgba(19, 5, 8, 0.9);
+      --surface-card: rgba(31, 7, 12, 0.88);
+      --surface-soft: rgba(48, 10, 17, 0.85);
+      --red-main: #ff1a2b;
+      --red-bright: #ff5461;
+      --red-deep: #5e040c;
+      --text-primary: #fff7f7;
+      --text-secondary: #e2b4ba;
+      --border-red: rgba(255, 32, 48, 0.45);
+      --border-strong: rgba(255, 75, 88, 0.72);
     }
 
     * {
@@ -26,10 +28,14 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     html, body {
       min-height: 100%;
-      background-color: var(--bg-dark);
-      color: var(--text-main);
+      background-color: var(--bg-base);
+      color: var(--text-primary);
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       overflow-x: hidden;
       position: relative;
@@ -42,8 +48,8 @@
       z-index: 0;
       pointer-events: none;
       background:
-        radial-gradient(circle at 50% 18%, rgba(255, 25, 40, 0.24), transparent 58%),
-        linear-gradient(180deg, rgba(10, 3, 5, 0.72) 0%, rgba(16, 4, 7, 0.82) 55%, rgba(7, 2, 3, 0.94) 100%);
+        radial-gradient(circle at 50% 15%, rgba(255, 22, 38, 0.25), transparent 58%),
+        linear-gradient(180deg, rgba(10, 3, 5, 0.74) 0%, rgba(16, 4, 7, 0.84) 55%, rgba(7, 2, 3, 0.95) 100%);
     }
 
     .punk-alley-svg {
@@ -77,188 +83,281 @@
       pointer-events: none;
     }
 
-    /* Topbar Gaya Official Game Portal */
-    .gt-topbar {
-      position: relative;
-      z-index: 15;
+    /* Header / Navbar Gaya Official Game Website (Tema Merah) */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
       width: 100%;
-      background: rgba(14, 4, 6, 0.92);
-      border-bottom: 2px solid rgba(255, 30, 45, 0.5);
-      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.75);
-      backdrop-filter: blur(8px);
+      background: rgba(14, 3, 6, 0.93);
+      border-bottom: 2px solid var(--border-red);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(10px);
     }
 
-    .gt-topbar-inner {
-      max-width: 920px;
+    .header-container {
+      max-width: 960px;
       margin: 0 auto;
       padding: 10px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      flex-wrap: wrap;
     }
 
-    .gt-brand {
+    .brand-link {
       display: flex;
       align-items: center;
       gap: 10px;
       text-decoration: none;
-      color: #ffffff;
+      color: var(--text-primary);
     }
 
-    .gt-brand-avatar {
-      width: 38px;
-      height: 38px;
+    .brand-avatar {
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       object-fit: cover;
-      border: 2px solid #ff3846;
-      box-shadow: 0 0 12px rgba(255, 30, 45, 0.6);
+      border: 2px solid var(--red-bright);
+      box-shadow: 0 0 14px rgba(255, 26, 43, 0.65);
     }
 
-    .gt-brand-name {
+    .brand-title-wrap {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
       font-family: 'Chakra Petch', sans-serif;
-      font-size: 1rem;
+      font-size: 1.02rem;
       font-weight: 700;
       letter-spacing: 0.05em;
       text-transform: uppercase;
+      line-height: 1.1;
     }
 
-    .gt-status-pill {
-      font-family: 'Chakra Petch', sans-serif;
-      font-size: 0.72rem;
+    .brand-tag {
+      font-size: 0.68rem;
       font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: #ffd6da;
-      background: rgba(255, 30, 45, 0.18);
-      border: 1px solid rgba(255, 65, 80, 0.55);
-      border-radius: 999px;
-      padding: 5px 11px;
+      color: #ff8c95;
     }
 
-    /* Konten Utama Gaya Portal Growtopia */
-    .page-wrapper {
+    .nav-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-pill {
+      text-decoration: none;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #ffd9dd;
+      background: var(--surface-soft);
+      border: 1px solid rgba(255, 50, 65, 0.42);
+      border-radius: 8px;
+      padding: 6px 12px;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .nav-pill:hover {
+      background: rgba(255, 26, 43, 0.28);
+      border-color: var(--red-bright);
+      color: #ffffff;
+    }
+
+    /* Konten Utama */
+    .main-container {
       position: relative;
       z-index: 10;
-      max-width: 760px;
+      max-width: 960px;
       margin: 0 auto;
-      padding: 20px 16px 64px;
+      padding: 22px 16px 68px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
     }
 
-    .top-banner-strip {
+    /* Top Banner Strip */
+    .top-banner-box {
       width: 100%;
-      max-width: 440px;
-      margin: 0 auto 16px;
-      border-radius: 12px;
+      max-width: 680px;
+      margin: 0 auto;
+      border-radius: 14px;
       overflow: hidden;
-      border: 1.5px solid var(--border-red);
-      box-shadow: 0 0 24px rgba(255, 25, 40, 0.35);
-      background: #140406;
+      border: 1.5px solid var(--border-strong);
+      background: #140306;
+      box-shadow:
+        0 12px 32px rgba(0, 0, 0, 0.78),
+        0 0 26px rgba(255, 26, 43, 0.28);
     }
 
-    .top-banner-img {
+    .top-banner-box img {
       width: 100%;
       height: auto;
-      max-height: 115px;
+      max-height: 150px;
       object-fit: cover;
       display: block;
     }
 
-    .portal-card {
-      width: 100%;
-      max-width: 520px;
-      margin: 0 auto;
-      background: var(--panel-bg);
+    /* Hero Showcase Gaya Official Game Site */
+    .hero-showcase {
+      background: var(--surface-dark);
       border: 1.5px solid var(--border-red);
       border-radius: 20px;
       overflow: hidden;
       box-shadow:
-        0 20px 55px rgba(0, 0, 0, 0.85),
-        0 0 36px rgba(255, 20, 35, 0.25);
+        0 20px 52px rgba(0, 0, 0, 0.85),
+        0 0 36px rgba(255, 20, 35, 0.24);
       backdrop-filter: blur(8px);
     }
 
-    /* Hero Banner GIF */
-    .hero-gif-banner {
+    .hero-gif-stage {
       position: relative;
       width: 100%;
-      height: 165px;
+      height: 210px;
       overflow: hidden;
-      background: #140305;
-      border-bottom: 1.5px solid rgba(255, 30, 45, 0.4);
+      background: #160306;
+      border-bottom: 1.5px solid var(--border-red);
     }
 
-    .hero-gif-banner img {
+    @media (min-width: 640px) {
+      .hero-gif-stage {
+        height: 250px;
+      }
+    }
+
+    .hero-gif-stage img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      filter: contrast(1.08) saturate(1.2);
+      filter: contrast(1.08) saturate(1.22);
     }
 
-    .hero-gif-overlay {
+    .hero-gif-vignette {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(12, 3, 5, 0.12) 0%, rgba(18, 5, 7, 0.9) 100%);
+      background: linear-gradient(180deg, rgba(12, 3, 5, 0.14) 0%, rgba(19, 5, 8, 0.92) 100%);
       pointer-events: none;
     }
 
-    .portal-body {
+    .hero-content {
       padding: 0 20px 26px;
       text-align: center;
     }
 
-    .avatar-circle {
-      width: 98px;
-      height: 98px;
-      margin: -49px auto 12px;
+    .hero-avatar-ring {
+      width: 104px;
+      height: 104px;
+      margin: -52px auto 12px;
       position: relative;
       z-index: 3;
       border-radius: 50%;
       padding: 3px;
-      background: linear-gradient(135deg, #ff3342, #7a0610, #ff7a84);
-      box-shadow: 0 0 26px rgba(255, 30, 45, 0.7);
+      background: linear-gradient(135deg, #ff3847, #7a0510, #ff858f);
+      box-shadow: 0 0 28px rgba(255, 26, 43, 0.72);
     }
 
-    .avatar-circle img {
+    .hero-avatar-ring img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       border-radius: 50%;
       display: block;
-      background: #1a0508;
+      background: #1b0508;
     }
 
-    .portal-title {
+    .hero-badge {
+      display: inline-block;
       font-family: 'Chakra Petch', sans-serif;
-      font-size: 1.7rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #ff99a1;
+      background: rgba(255, 26, 43, 0.16);
+      border: 1px solid rgba(255, 70, 84, 0.48);
+      border-radius: 999px;
+      padding: 4px 12px;
+      margin-bottom: 8px;
+    }
+
+    .hero-title {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 1.85rem;
       font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
       color: #ffffff;
-      text-shadow: 0 0 16px rgba(255, 30, 45, 0.65);
+      text-shadow: 0 0 18px rgba(255, 26, 43, 0.7);
     }
 
-    .portal-subtitle {
-      font-size: 0.86rem;
-      color: var(--text-muted);
-      margin-top: 4px;
-      margin-bottom: 20px;
+    @media (min-width: 640px) {
+      .hero-title {
+        font-size: 2.2rem;
+      }
     }
 
-    .section-tag {
+    .hero-desc {
+      max-width: 620px;
+      margin: 8px auto 22px;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    /* Section Download & Server Links */
+    .section-panel {
+      background: var(--surface-dark);
+      border: 1.5px solid var(--border-red);
+      border-radius: 20px;
+      padding: 22px 18px 26px;
+      box-shadow:
+        0 18px 46px rgba(0, 0, 0, 0.8),
+        0 0 28px rgba(255, 20, 35, 0.18);
+      backdrop-filter: blur(8px);
+    }
+
+    @media (min-width: 640px) {
+      .section-panel {
+        padding: 26px 24px 28px;
+      }
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 45, 60, 0.3);
+      flex-wrap: wrap;
+    }
+
+    .section-heading {
       font-family: 'Chakra Petch', sans-serif;
-      font-size: 0.78rem;
+      font-size: 1.18rem;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
-      color: #ff8a93;
-      background: var(--panel-soft);
-      border: 1px solid rgba(255, 35, 50, 0.35);
-      border-radius: 8px;
-      padding: 6px 12px;
-      margin-bottom: 14px;
-      display: inline-block;
+      color: #ffffff;
+    }
+
+    .section-sub {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #ff949d;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
     }
 
     /* Tombol dengan Efek Cahaya Geser Mengkilap (Glossy Shimmer) */
@@ -268,7 +367,7 @@
       gap: 12px;
     }
 
-    @media (min-width: 520px) {
+    @media (min-width: 560px) {
       .btn-grid {
         grid-template-columns: repeat(2, 1fr);
       }
@@ -293,27 +392,26 @@
       letter-spacing: 0.04em;
       text-transform: uppercase;
       color: #ffffff;
-      background: linear-gradient(180deg, #4b070e 0%, #1d0306 100%);
-      border: 1.5px solid rgba(255, 65, 80, 0.75);
+      background: linear-gradient(180deg, #4f070f 0%, #1d0306 100%);
+      border: 1.5px solid rgba(255, 68, 82, 0.78);
       box-shadow:
         0 6px 16px rgba(0, 0, 0, 0.65),
-        0 0 14px rgba(255, 30, 45, 0.25),
-        inset 0 1px 0 rgba(255, 220, 225, 0.32);
+        0 0 14px rgba(255, 26, 43, 0.25),
+        inset 0 1px 0 rgba(255, 225, 230, 0.32);
       transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .gloss-btn.discord-featured {
-      background: linear-gradient(180deg, #b50e1f 0%, #56040d 100%);
-      border-color: #ff616d;
-      font-size: 1.06rem;
-      padding: 15px 18px;
+      background: linear-gradient(180deg, #bd0d20 0%, #59040d 100%);
+      border-color: #ff6975;
+      font-size: 1.08rem;
+      padding: 16px 18px;
       box-shadow:
-        0 8px 22px rgba(0, 0, 0, 0.7),
-        0 0 22px rgba(255, 35, 50, 0.45),
-        inset 0 1px 0 rgba(255, 235, 238, 0.45);
+        0 8px 22px rgba(0, 0, 0, 0.72),
+        0 0 24px rgba(255, 32, 48, 0.48),
+        inset 0 1px 0 rgba(255, 238, 240, 0.45);
     }
 
-    /* Cahaya Geser Mengkilap */
     .gloss-btn::before {
       content: '';
       position: absolute;
@@ -325,7 +423,7 @@
         90deg,
         transparent 0%,
         rgba(255, 255, 255, 0.08) 25%,
-        rgba(255, 235, 238, 0.55) 50%,
+        rgba(255, 238, 240, 0.58) 50%,
         rgba(255, 255, 255, 0.08) 75%,
         transparent 100%
       );
@@ -344,10 +442,10 @@
     .gloss-btn:hover,
     .gloss-btn:active {
       transform: translateY(-2px);
-      border-color: #ff9aa2;
+      border-color: #ffa3aa;
       box-shadow:
-        0 10px 24px rgba(0, 0, 0, 0.78),
-        0 0 26px rgba(255, 55, 70, 0.6),
+        0 10px 24px rgba(0, 0, 0, 0.8),
+        0 0 28px rgba(255, 55, 70, 0.62),
         inset 0 1px 0 rgba(255, 255, 255, 0.55);
     }
 
@@ -391,12 +489,63 @@
       }
     }
 
-    .portal-footer {
-      margin-top: 22px;
-      padding-top: 14px;
-      border-top: 1px solid rgba(255, 40, 55, 0.25);
-      font-size: 0.75rem;
-      color: var(--text-muted);
+    /* Feature Cards Gaya Official Game Portal */
+    .features-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .features-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .feature-card {
+      background: var(--surface-card);
+      border: 1px solid rgba(255, 45, 60, 0.36);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: left;
+    }
+
+    .feature-title {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #ff7c86;
+      margin-bottom: 6px;
+    }
+
+    .feature-text {
+      font-size: 0.82rem;
+      line-height: 1.48;
+      color: var(--text-secondary);
+    }
+
+    /* Footer Gaya Official Game Portal */
+    .site-footer {
+      background: var(--surface-dark);
+      border: 1.5px solid var(--border-red);
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .footer-brand {
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #ffffff;
     }
 
     /* 3. Hujan di Lapisan Paling Depan */
@@ -458,74 +607,118 @@
   <div id="lightning-flash"></div>
   <canvas id="lightning-canvas"></canvas>
 
-  <!-- Topbar Portal -->
-  <header class="gt-topbar">
-    <div class="gt-topbar-inner">
-      <a href="https://discord.gg/NtaNdqtSAz" target="_blank" rel="noopener noreferrer" class="gt-brand">
-        <img src="logo.jpg" alt="Logo Anarchy" class="gt-brand-avatar" />
-        <span class="gt-brand-name">Anarchy PS Portal</span>
+  <!-- Topbar Gaya Official Game Portal (Tema Merah) -->
+  <header class="site-header">
+    <div class="header-container">
+      <a href="#top" class="brand-link">
+        <img src="logo.jpg" alt="Logo Anarchy" class="brand-avatar" />
+        <div class="brand-title-wrap">
+          <span class="brand-name">Anarchy Private Server</span>
+          <span class="brand-tag">Official Red Portal</span>
+        </div>
       </a>
-      <span class="gt-status-pill">Server Portal</span>
+
+      <nav class="nav-pills" aria-label="Navigasi Portal">
+        <a href="#download-links" class="nav-pill">Download &amp; Host</a>
+        <a href="#server-info" class="nav-pill">Server Info</a>
+        <a href="https://discord.gg/NtaNdqtSAz" target="_blank" rel="noopener noreferrer" class="nav-pill">Discord</a>
+      </nav>
     </div>
   </header>
 
   <!-- Konten Utama -->
-  <main class="page-wrapper">
-    <div class="top-banner-strip">
-      <img src="banner.jpg" alt="Banner Anarchy" class="top-banner-img" />
+  <main id="top" class="main-container">
+    <!-- Top Banner -->
+    <div class="top-banner-box">
+      <img src="banner.jpg" alt="Banner Anarchy" />
     </div>
 
-    <section class="portal-card">
-      <div class="hero-gif-banner">
+    <!-- Hero Showcase Gaya Official Game Website -->
+    <section class="hero-showcase">
+      <div class="hero-gif-stage">
         <img src="anarchy.gif" alt="Anarchy GIF Banner" />
-        <div class="hero-gif-overlay"></div>
+        <div class="hero-gif-vignette"></div>
       </div>
 
-      <div class="portal-body">
-        <div class="avatar-circle">
+      <div class="hero-content">
+        <div class="hero-avatar-ring">
           <img src="logo.jpg" alt="Logo Anarchy Private Server" />
         </div>
 
-        <h1 class="portal-title">Anarchy Private Server</h1>
-        <p class="portal-subtitle">Akses Cepat Server, Client &amp; Komunitas Resmi</p>
-
-        <div class="section-tag">Download &amp; Koneksi Server</div>
-
-        <div class="btn-grid">
-          <a href="https://discord.gg/NtaNdqtSAz" target="_blank" rel="noopener noreferrer" class="gloss-btn discord-featured">
-            <span class="gloss-btn-text">Join Discord Anarchy</span>
-          </a>
-
-          <a href="https://discord.gg/NtaNdqtSAz" target="_blank" rel="noopener noreferrer" class="gloss-btn">
-            <span class="gloss-btn-text">Download APK</span>
-          </a>
-
-          <a href="https://discord.gg/NtaNdqtSAz" target="_blank" rel="noopener noreferrer" class="gloss-btn">
-            <span class="gloss-btn-text">Link Host</span>
-          </a>
-
-          <a href="https://discord.gg/NtaNdqtSAz" target="_blank" rel="noopener noreferrer" class="gloss-btn">
-            <span class="gloss-btn-text">Link Power Tunnel</span>
-          </a>
-
-          <a href="https://discord.gg/NtaNdqtSAz" target="_blank" rel="noopener noreferrer" class="gloss-btn">
-            <span class="gloss-btn-text">Link Surge / iOS</span>
-          </a>
-
-          <a href="https://discord.gg/NtaNdqtSAz" target="_blank" rel="noopener noreferrer" class="gloss-btn">
-            <span class="gloss-btn-text">Link V - Host</span>
-          </a>
-
-          <a href="https://discord.gg/NtaNdqtSAz" target="_blank" rel="noopener noreferrer" class="gloss-btn">
-            <span class="gloss-btn-text">Link Windows / PC</span>
-          </a>
-        </div>
-
-        <footer class="portal-footer">
-          Anarchy Private Server &bull; Portal Komunitas &amp; Akses Client
-        </footer>
+        <span class="hero-badge">Sandbox &bull; Community &bull; Private Server</span>
+        <h1 class="hero-title">Anarchy Private Server</h1>
+        <p class="hero-desc">
+          Portal resmi akses cepat client, host, tunnel, dan komunitas Anarchy Private Server. Pilih jalur perangkat atau bergabung langsung ke Discord untuk update terbaru.
+        </p>
       </div>
     </section>
+
+    <!-- Bagian Tombol Akses & Download -->
+    <section id="download-links" class="section-panel">
+      <div class="section-header">
+        <h2 class="section-heading">Play &amp; Download Center</h2>
+        <span class="section-sub">Semua Platform</span>
+      </div>
+
+      <div class="btn-grid">
+        <a href="https://discord.gg/NtaNdqtSAz" target="_blank" rel="noopener noreferrer" class="gloss-btn discord-featured">
+          <span class="gloss-btn-text">Join Discord Anarchy</span>
+        </a>
+
+        <a href="https://discord.gg/NtaNdqtSAz" target="_blank" rel="noopener noreferrer" class="gloss-btn">
+          <span class="gloss-btn-text">Download APK</span>
+        </a>
+
+        <a href="https://discord.gg/NtaNdqtSAz" target="_blank" rel="noopener noreferrer" class="gloss-btn">
+          <span class="gloss-btn-text">Link Host</span>
+        </a>
+
+        <a href="https://discord.gg/NtaNdqtSAz" target="_blank" rel="noopener noreferrer" class="gloss-btn">
+          <span class="gloss-btn-text">Link Power Tunnel</span>
+        </a>
+
+        <a href="https://discord.gg/NtaNdqtSAz" target="_blank" rel="noopener noreferrer" class="gloss-btn">
+          <span class="gloss-btn-text">Link Surge / iOS</span>
+        </a>
+
+        <a href="https://discord.gg/NtaNdqtSAz" target="_blank" rel="noopener noreferrer" class="gloss-btn">
+          <span class="gloss-btn-text">Link V - Host</span>
+        </a>
+
+        <a href="https://discord.gg/NtaNdqtSAz" target="_blank" rel="noopener noreferrer" class="gloss-btn">
+          <span class="gloss-btn-text">Link Windows / PC</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Bagian Info Portal Gaya Official Game Site -->
+    <section id="server-info" class="section-panel">
+      <div class="section-header">
+        <h2 class="section-heading">Portal Highlights</h2>
+        <span class="section-sub">Anarchy PS</span>
+      </div>
+
+      <div class="features-grid">
+        <article class="feature-card">
+          <h3 class="feature-title">Multi-Platform Ready</h3>
+          <p class="feature-text">Dukungan akses untuk Android (APK, Power Tunnel, V-Host), iOS (Surge), dan Windows / PC melalui satu halaman terpusat.</p>
+        </article>
+        <article class="feature-card">
+          <h3 class="feature-title">Community Hub</h3>
+          <p class="feature-text">Terhubung langsung ke Discord Anarchy untuk pengumuman server, panduan koneksi, event, dan diskusi komunitas.</p>
+        </article>
+        <article class="feature-card">
+          <h3 class="feature-title">Fast Link Access</h3>
+          <p class="feature-text">Susunan tombol jelas dan responsif di layar HP maupun desktop dengan efek cahaya geser mengkilap.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <span class="footer-brand">Anarchy Private Server</span>
+      <span>Red Game Portal &bull; Komunitas &amp; Akses Server</span>
+    </footer>
   </main>
 
   <!-- Hujan di Lapisan Paling Depan -->
