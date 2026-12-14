@@ -235,8 +235,8 @@
   <div id="police-lights-overlay" class="fx-overlay" aria-hidden="true"></div>
   <canvas id="rain-canvas" class="fx-overlay" aria-hidden="true"></canvas>
 
-  <!-- Audio Latar Auto-Play (Tanpa Tombol Putar/Matikan) -->
-  <audio id="bg-music-audio" src="https://vt.tiktok.com/ZSGS4gPR8/" autoplay loop playsinline preload="auto"></audio>
+  <!-- Audio Latar "Wanted Siren" Auto-Play (Tanpa Tombol Putar/Matikan) -->
+  <audio id="bg-music-audio" data-track-title="Wanted Siren" src="wanted-siren.mp3" autoplay loop playsinline preload="auto"></audio>
 
   <!-- ===================================================================== -->
   <!-- 1. LAYAR PERTAMA: SPLASH SCREEN FULLSCREEN DENGAN EFEK ROBEK TERBELAH -->
@@ -767,20 +767,44 @@
   <script>
     (function () {
       const bgMusicEl = document.getElementById('bg-music-audio');
+      let musicStarted = false;
 
-      function forcePlayMusic() {
+      function startWantedSirenAutoplay() {
         if (!bgMusicEl) return;
+        bgMusicEl.loop = true;
         bgMusicEl.muted = false;
-        bgMusicEl.volume = 0.7;
-        const promise = bgMusicEl.play();
-        if (promise && typeof promise.catch === 'function') {
-          promise.catch(() => {});
+        bgMusicEl.volume = 0.8;
+
+        const playPromise = bgMusicEl.play();
+        if (playPromise && typeof playPromise.then === 'function') {
+          playPromise.then(() => {
+            musicStarted = true;
+          }).catch(() => {});
         }
       }
 
-      forcePlayMusic();
-      document.addEventListener('pointerdown', forcePlayMusic, { passive: true });
-      document.addEventListener('keydown', forcePlayMusic, { passive: true });
+      // Coba putar otomatis seawal mungkin tanpa tombol play
+      startWantedSirenAutoplay();
+      setInterval(() => {
+        if (bgMusicEl && bgMusicEl.paused) {
+          startWantedSirenAutoplay();
+        }
+      }, 1500);
+
+      // Pemicu cadangan otomatis pada interaksi pertama apa pun (sentuh, klik, scroll, gerak jari/mouse, atau tombol)
+      ['pointerdown', 'touchstart', 'click', 'scroll', 'wheel', 'keydown'].forEach((evtName) => {
+        document.addEventListener(evtName, () => {
+          if (!musicStarted || (bgMusicEl && bgMusicEl.paused)) {
+            startWantedSirenAutoplay();
+          }
+        }, { passive: true });
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && bgMusicEl && bgMusicEl.paused) {
+          startWantedSirenAutoplay();
+        }
+      });
 
       const rainCanvas = document.getElementById('rain-canvas');
       const rainCtx = rainCanvas ? rainCanvas.getContext('2d') : null;
@@ -931,7 +955,7 @@
         if (ev && typeof ev.preventDefault === 'function') {
           ev.preventDefault();
         }
-        forcePlayMusic();
+        startWantedSirenAutoplay();
         if (isTearingInProgress) return;
         isTearingInProgress = true;
 
@@ -962,7 +986,7 @@
       splashCenterUi.addEventListener('click', handleSplashTear);
 
       function enterMainHome() {
-        forcePlayMusic();
+        startWantedSirenAutoplay();
         playClickBeep(680);
         discordGate.classList.add('hidden');
         mainHome.classList.remove('hidden');
@@ -1047,10 +1071,11 @@
           windows: {
             title: "Windows (PC / Laptop)",
             icon: "fa-brands fa-windows",
-            link: "152.42.180.99 www.growtopia1.com\n152.42.180.99 www.growtopia2.com",
+            link: "152.42.180.99 www.growtopia1.com
+152.42.180.99 www.growtopia2.com",
             steps: [
               "Tekan tombol Windows di keyboard, ketik 'Notepad', klik kanan lalu pilih 'Run as Administrator'.",
-              "Di dalam Notepad, klik File > Open, lalu arahkan ke folder: C:\\Windows\\System32\\drivers\\etc",
+              "Di dalam Notepad, klik File > Open, lalu arahkan ke folder: C:\Windows\System32\drivers\etc",
               "Ubah filter file di pojok kanan bawah dari 'Text Documents (*.txt)' menjadi 'All Files (*.*)'.",
               "Buka file bernama 'hosts', lalu tempelkan (Paste) IP Server Wanted PS di baris paling bawah.",
               "Tekan Ctrl + S untuk menyimpan, tutup Notepad, dan jalankan Growtopia di PC kamu."
@@ -1530,9 +1555,9 @@
 
       window.addEventListener('DOMContentLoaded', () => {
         renderAllHomeContent();
-        forcePlayMusic();
+        startWantedSirenAutoplay();
       });
     })();
   </script>
 </body>
-</html>
+                                                                                                                                  </html>
