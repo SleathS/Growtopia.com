@@ -4,15 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>WANTED Private Server — Official Portal</title>
-
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-
   <!-- Google Fonts: Inter, Orbitron & Press Start 2P -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@600;700;900&family=Press+Start+2P&display=swap" rel="stylesheet">
-
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
@@ -46,7 +43,7 @@
           keyframes: {
             float: {
               '0%, 100%': { transform: 'translateY(0px) scale(1)' },
-              '50%': { transform: 'translateY(-10px) scale(1.02)' },
+              '50%': { transform: 'translateY(-12px) scale(1.03)' },
             },
             pulseGlow: {
               '0%, 100%': { boxShadow: '0 0 15px rgba(239, 68, 68, 0.5), 0 0 30px rgba(88, 101, 242, 0.3)' },
@@ -88,30 +85,52 @@
       border-radius: 9999px;
     }
 
-    /* Pixel Rendering untuk Aset Pixel Art */
+    /* Efek Pixel Rendering untuk Gambar Pixel Art */
     .pixelated {
       image-rendering: pixelated;
       image-rendering: crisp-edges;
     }
 
-    /* Proporsi Facebook Cover Art (820x312 / ~2.63:1) */
-    .fb-cover-frame {
-      aspect-ratio: 820 / 312;
-      width: 100%;
-      max-width: 46rem; /* max-w-3xl */
+    /* Overlay Hujan & Lampu Polisi (Selalu Aktif & Tidak Menghalangi Klik) */
+    .fx-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
     }
 
-    /* Splash Screen Fullscreen & Efek Robek Terbelah Dua */
+    #rain-canvas {
+      z-index: 45;
+    }
+
+    #police-lights-overlay {
+      z-index: 42;
+      background:
+        radial-gradient(circle at 15% 18%, rgba(239, 68, 68, 0.28), transparent 46%),
+        radial-gradient(circle at 85% 22%, rgba(37, 99, 235, 0.28), transparent 46%);
+      animation: policeStrobe 1.8s ease-in-out infinite alternate;
+    }
+
+    @keyframes policeStrobe {
+      0% {
+        opacity: 0.45;
+        filter: hue-rotate(0deg);
+      }
+      50% {
+        opacity: 0.95;
+      }
+      100% {
+        opacity: 0.5;
+        filter: hue-rotate(14deg);
+      }
+    }
+
+    /* Efek Robek / Terbelah Dua (Tear / Split Screen Effect) */
     #splash-screen {
       position: fixed;
       inset: 0;
       z-index: 100;
       overflow: hidden;
       pointer-events: auto;
-      background-color: #07080c;
-      background-image: url('bg.png');
-      background-size: cover;
-      background-position: center;
     }
 
     #splash-screen.tearing {
@@ -148,7 +167,7 @@
       z-index: 2;
     }
 
-    /* Animasi Saat Layar Terbelah */
+    /* Animasi Saat Terbelah */
     #splash-screen.tearing .tear-left {
       transform: translateX(-108%) rotate(-4deg);
       filter: brightness(1.4);
@@ -180,7 +199,7 @@
       opacity: 1;
     }
 
-    /* Teks Gradien Animasi pada Gerbang Discord */
+    /* Animasi Teks Gate Discord */
     .gradient-text-animated {
       background: linear-gradient(90deg, #ffffff, #60a5fa, #a78bfa, #f87171, #ffffff);
       background-size: 300% 300%;
@@ -195,7 +214,7 @@
       100% { background-position: 0% 50%; }
     }
 
-    /* Latar Grid Beranda */
+    /* Pola Grid Latar Belakang Beranda */
     .bg-cyber-grid {
       background-image:
         radial-gradient(circle at 50% 0%, rgba(239, 68, 68, 0.14), transparent 55%),
@@ -208,75 +227,83 @@
 </head>
 <body class="min-h-screen font-sans antialiased selection:bg-red-500 selection:text-white">
 
+  <!-- Efek Cahaya Lampu Polisi & Hujan Global (Tanpa Tombol Kontrol) -->
+  <div id="police-lights-overlay" class="fx-overlay" aria-hidden="true"></div>
+  <canvas id="rain-canvas" class="fx-overlay" aria-hidden="true"></canvas>
+
+  <!-- Audio Latar Auto-Play (Tanpa Tombol Putar/Matikan) -->
+  <audio id="bg-music-audio" src="https://vt.tiktok.com/ZSGS4gPR8/" autoplay loop playsinline preload="auto"></audio>
+
   <!-- ===================================================================== -->
-  <!-- 1. SPLASH SCREEN FULLSCREEN (bg.png + logo.png FB COVER + ROBEK)     -->
+  <!-- 1. LAYAR PERTAMA: SPLASH SCREEN FULLSCREEN DENGAN EFEK ROBEK TERBELAH -->
   <!-- ===================================================================== -->
   <div id="splash-screen" aria-label="Splash Screen Wanted Private Server">
-    <!-- Garis Kilat di Tengah Robekan -->
+    <!-- Garis Kilat Robekan di Tengah -->
     <div id="tear-slash-line"></div>
 
     <!-- Potongan Layar Kiri -->
     <div class="tear-half tear-left bg-black">
-      <img src="bg.png" alt="Background Kota Malam Wanted PS" class="w-full h-full object-cover object-center pixelated brightness-90" />
+      <img src="bg.png" alt="Kota Malam Wanted PS" class="w-full h-full object-cover object-center pixelated brightness-90" />
       <div class="absolute inset-0 bg-gradient-to-b from-black/50 via-black/30 to-black/80"></div>
     </div>
 
     <!-- Potongan Layar Kanan -->
     <div class="tear-half tear-right bg-black">
-      <img src="bg.png" alt="Background Kota Malam Wanted PS" class="w-full h-full object-cover object-center pixelated brightness-90" />
+      <img src="bg.png" alt="Kota Malam Wanted PS" class="w-full h-full object-cover object-center pixelated brightness-90" />
       <div class="absolute inset-0 bg-gradient-to-b from-black/50 via-black/30 to-black/80"></div>
     </div>
 
-    <!-- Konten Tengah Interaktif -->
-    <div id="splash-center-ui" class="relative z-40 w-full h-full flex flex-col items-center justify-center px-4 sm:px-6 text-center select-none pointer-events-auto cursor-pointer">
-      <!-- Badge Status Server -->
-      <div class="mb-4 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/75 border border-red-500/40 backdrop-blur-md shadow-lg pointer-events-none">
+    <!-- Konten Tengah Interaktif (Logo Wanted & Teks Click) -->
+    <div id="splash-center-ui" class="relative z-40 w-full h-full flex flex-col items-center justify-center px-6 text-center select-none pointer-events-auto cursor-pointer">
+      <!-- Badge Status Atas -->
+      <div class="mb-5 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/70 border border-red-500/40 backdrop-blur-md shadow-lg pointer-events-none">
         <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
-        <span class="text-xs font-semibold tracking-wider uppercase text-slate-200">Wanted Private Server</span>
+        <span class="text-xs font-semibold tracking-wider uppercase text-slate-200">Growtopia Private Server</span>
       </div>
 
-      <!-- Tombol Logo Wanted Berukuran Facebook Cover Art (820x312) -->
-      <button id="trigger-tear-btn" type="button" class="group relative z-50 pointer-events-auto fb-cover-frame focus:outline-none cursor-pointer transition-transform duration-300 active:scale-[0.98]" title="Klik Logo untuk Melanjutkan">
-        <!-- Subtle Ambient Glow -->
-        <div class="absolute -inset-2 sm:-inset-3 rounded-2xl sm:rounded-3xl bg-gradient-to-r from-red-600/30 via-sky-500/20 to-red-600/30 blur-xl opacity-75 group-hover:opacity-100 transition duration-500 pointer-events-none"></div>
+      <!-- Tombol Logo Wanted (Klik untuk Merobek Layar) -->
+      <button id="trigger-tear-btn" type="button" class="group relative z-50 pointer-events-auto focus:outline-none cursor-pointer transition-transform duration-300 active:scale-95" title="Klik Logo untuk Masuk">
+        <!-- Cahaya Aura Belakang Logo -->
+        <div class="absolute -inset-4 rounded-3xl bg-gradient-to-r from-red-600/30 via-sky-500/20 to-red-600/30 blur-2xl opacity-75 group-hover:opacity-100 transition duration-500 pointer-events-none"></div>
 
-        <!-- Bingkai Clean Facebook Cover Art -->
-        <div class="relative w-full h-full rounded-2xl sm:rounded-3xl overflow-hidden border-2 border-white/20 group-hover:border-red-500/80 bg-black/85 shadow-[0_12px_40px_rgba(0,0,0,0.85)] animate-float-slow">
-          <img src="logo.png" alt="WANTED Private Server Cover Logo" class="w-full h-full object-cover object-center pointer-events-none" />
-          <div class="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-white/5 pointer-events-none"></div>
+        <!-- Gambar Logo Wanted Private Server -->
+        <div class="relative rounded-3xl overflow-hidden border-2 border-white/15 group-hover:border-red-500/70 bg-black/85 p-3 sm:p-4 shadow-2xl animate-float-slow">
+          <img src="logo.png" alt="WANTED Private Server Logo" class="w-64 sm:w-80 md:w-96 h-auto object-contain rounded-2xl mx-auto pointer-events-none" />
         </div>
       </button>
 
-      <!-- Tulisan Berkedip di Bawah Logo -->
-      <p class="mt-6 font-pixel text-[10px] sm:text-xs text-amber-300 tracking-wider uppercase animate-blink-text drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)] pointer-events-none">
+      <!-- Tulisan Kecil Berkedip di Bawah Logo -->
+      <p class="mt-7 font-pixel text-[11px] sm:text-xs text-amber-300 tracking-wider uppercase animate-blink-text drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)] pointer-events-none">
         Click logo untuk melanjutkan
       </p>
-
-      <!-- Tombol Sound FX -->
-      <button id="sound-toggle-splash" type="button" class="relative z-50 pointer-events-auto mt-5 inline-flex items-center gap-2 text-xs text-slate-300/80 hover:text-white bg-black/55 px-3 py-1.5 rounded-full border border-white/10 backdrop-blur-sm transition cursor-pointer">
-        <i class="fa-solid fa-volume-high text-red-400" id="sound-icon-splash"></i>
-        <span id="sound-label-splash">Sound FX: ON</span>
-      </button>
     </div>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- 2. GERBANG JOIN DISCORD                                              -->
+  <!-- 2. LAYAR KEDUA: GERBANG JOIN DISCORD                                  -->
   <!-- ===================================================================== -->
-  <section id="discord-gate" class="hidden fixed inset-0 z-50 flex items-center justify-center p-5 bg-slate-950 overflow-y-auto" style="background-image: url('bg.png'); background-size: cover; background-position: center;">
-    <div class="absolute inset-0 z-0 bg-gradient-to-t from-[#07080c] via-[#07080c]/90 to-[#0d1021]/90 backdrop-blur-[2px]"></div>
+  <section id="discord-gate" class="hidden fixed inset-0 z-50 flex items-center justify-center p-5 bg-slate-950 overflow-y-auto">
+    <!-- Latar Belakang Kota Malam Gelap -->
+    <div class="absolute inset-0 z-0">
+      <img src="bg.png" alt="Night City Gate" class="w-full h-full object-cover pixelated opacity-25 blur-[2px]" />
+      <div class="absolute inset-0 bg-gradient-to-t from-[#07080c] via-[#07080c]/85 to-[#0d1021]/90"></div>
+    </div>
 
+    <!-- Kartu Gerbang Join Discord -->
     <div class="relative z-10 w-full max-w-lg rounded-3xl bg-[#111422]/90 border border-indigo-500/30 p-7 sm:p-10 text-center shadow-[0_0_60px_rgba(88,101,242,0.25)] backdrop-blur-xl">
+      <!-- Ikon Discord Melayang -->
       <div class="w-20 h-20 mx-auto mb-6 rounded-2xl bg-[#5865F2]/20 border border-[#5865F2]/50 flex items-center justify-center shadow-lg animate-float-slow">
         <i class="fa-brands fa-discord text-4xl text-[#5865F2]"></i>
       </div>
 
-      <h1 class="font-display text-2xl sm:text-3xl font-extrabold leading-snug mb-3 gradient-text-animated animate-pulse">
+      <!-- Tulisan Animasi -->
+      <h1 class="font-display text-2xl sm:text-3xl font-extrabold leading-snug mb-3 gradient-text-animated">
         Join Discord untuk masuk ke menu beranda website
       </h1>
 
       <p id="typing-subtitle" class="text-sm sm:text-base text-slate-300 min-h-[48px] mb-7 font-medium"></p>
 
+      <!-- Tombol Utama Join Discord -->
       <a id="gate-join-discord-btn" href="https://discord.gg/kX8z73cuBn" target="_blank" rel="noopener noreferrer"
          class="w-full inline-flex items-center justify-center gap-3 px-6 py-4 rounded-2xl bg-[#5865F2] hover:bg-[#4752C4] text-white font-bold text-base sm:text-lg tracking-wide transition-all duration-300 transform hover:-translate-y-1 animate-pulse-glow cursor-pointer">
         <i class="fa-brands fa-discord text-2xl"></i>
@@ -284,6 +311,7 @@
         <i class="fa-solid fa-arrow-up-right-from-square text-sm opacity-80"></i>
       </a>
 
+      <!-- Tombol Sekunder jika pengguna sudah join / ingin langsung masuk -->
       <div class="mt-5 pt-4 border-t border-white/10">
         <button id="enter-home-direct-btn" type="button" class="text-xs sm:text-sm text-slate-400 hover:text-white underline underline-offset-4 transition cursor-pointer">
           Sudah bergabung di Discord? Lanjut ke Beranda &rarr;
@@ -297,11 +325,11 @@
   <!-- ===================================================================== -->
   <main id="main-home" class="hidden min-h-screen bg-cyber-grid pb-16">
 
-    <!-- Navbar Atas -->
+    <!-- Navbar Atas Minimalis & Tombol Admin -->
     <header class="sticky top-0 z-40 bg-[#090a0f]/85 backdrop-blur-md border-b border-white/10">
       <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
         <div class="flex items-center gap-3">
-          <img src="logo.png" alt="Logo Wanted Mini" class="w-14 h-6 sm:w-16 sm:h-7 rounded-md object-cover border border-red-500/40 bg-black" />
+          <img src="logo.png" alt="Logo Mini" class="w-9 h-9 rounded-lg object-cover border border-red-500/40 bg-black" />
           <div>
             <span class="font-display font-extrabold text-sm sm:text-base tracking-wider text-white">WANTED <span class="text-red-500">PS</span></span>
             <div class="flex items-center gap-1.5 text-[11px] text-emerald-400">
@@ -312,9 +340,11 @@
         </div>
 
         <div class="flex items-center gap-2">
+          <!-- Tombol Replay Intro Robek -->
           <button id="replay-intro-btn" type="button" title="Ulangi Animasi Intro" class="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white border border-white/10 transition text-xs cursor-pointer">
             <i class="fa-solid fa-rotate-left"></i>
           </button>
+          <!-- Tombol Admin Panel -->
           <button id="open-admin-btn" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-red-600/20 hover:bg-red-600/35 text-red-300 hover:text-white border border-red-500/40 text-xs font-semibold transition cursor-pointer">
             <i class="fa-solid fa-shield-halved"></i>
             <span>Admin Panel</span>
@@ -323,18 +353,19 @@
       </div>
     </header>
 
+    <!-- Kontainer Utama Beranda -->
     <div class="max-w-4xl mx-auto px-4 pt-5 space-y-8">
 
-      <!-- A. PALING ATAS: BANNER GIF (banner.gif) -->
+      <!-- A. PALING ATAS: BANNER GIF KOTA MALAM -->
       <section class="relative rounded-3xl overflow-hidden border border-white/15 shadow-2xl bg-black">
         <div class="relative h-48 sm:h-64 md:h-72 w-full">
-          <img src="banner.gif" alt="Wanted Private Server Banner GIF" class="w-full h-full object-cover pixelated" />
+          <img src="banner.gif" alt="Wanted Private Server City Banner" class="w-full h-full object-cover pixelated" />
+          <!-- Gradasi Overlay -->
           <div class="absolute inset-0 bg-gradient-to-t from-[#090a0f] via-[#090a0f]/45 to-transparent"></div>
 
+          <!-- Konten Overlay di Atas GIF -->
           <div class="absolute inset-0 flex flex-col items-center justify-end p-5 sm:p-7 text-center">
-            <div class="w-44 sm:w-56 aspect-[820/312] rounded-xl overflow-hidden border border-white/20 mb-2 shadow-[0_4px_20px_rgba(0,0,0,0.95)] bg-black/80">
-              <img src="logo.png" alt="Wanted Logo" class="w-full h-full object-cover" />
-            </div>
+            <img src="logo.png" alt="Wanted Logo" class="w-36 sm:w-48 h-auto mb-2 drop-shadow-[0_4px_20px_rgba(0,0,0,0.95)]" />
             <p class="text-xs sm:text-sm text-slate-200 font-medium tracking-wide bg-black/60 px-4 py-1 rounded-full border border-white/10 backdrop-blur-sm">
               🔥 The Most Wanted Growtopia Private Server Experience
             </p>
@@ -342,7 +373,7 @@
         </div>
       </section>
 
-      <!-- B. BIO SERVER DISCORD + LIVE MEMBER & ONLINE COUNT + STATUS RADAR -->
+      <!-- B. BIO SERVER DISCORD & LIVE MEMBER DISCORD -->
       <section class="rounded-3xl bg-[#121521]/90 border border-[#23283d] p-6 sm:p-7 shadow-xl backdrop-blur-md">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-5 pb-5 border-b border-white/10">
           <div class="flex items-start gap-4">
@@ -354,6 +385,7 @@
                 <h2 class="font-display font-bold text-lg sm:text-xl text-white">Wanted Private Server Community</h2>
                 <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">Official Discord</span>
               </div>
+              <!-- Bio Server Discord -->
               <p id="discord-bio-display" class="mt-2 text-sm text-slate-300 leading-relaxed whitespace-pre-line">
                 Selamat datang di Wanted Private Server! Nikmati fitur Custom Items, Role Unik, Event Harian berhadiah menarik, Ekonomi Stabil, serta komunitas aktif 24/7. Gabung Discord kami untuk info update host, giveaway, dan laporan bug!
               </p>
@@ -361,9 +393,10 @@
           </div>
         </div>
 
+        <!-- Baris Total Member Discord, Member Online & Server Status Radar -->
         <div class="mt-5 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 flex-1">
-            <!-- Live Total Member Discord -->
+            <!-- Kartu Live Total Member Discord -->
             <div class="relative flex items-center gap-3 px-4 py-3 rounded-2xl bg-black/45 border border-indigo-500/25 shadow-inner">
               <div class="w-10 h-10 rounded-xl bg-indigo-500/20 flex items-center justify-center text-indigo-400 shrink-0">
                 <i class="fa-solid fa-users"></i>
@@ -380,7 +413,7 @@
               </div>
             </div>
 
-            <!-- Live Members Online Discord -->
+            <!-- Kartu Live Members Online Discord -->
             <div class="flex items-center gap-3 px-4 py-3 rounded-2xl bg-black/45 border border-emerald-500/25 shadow-inner">
               <div class="w-10 h-10 rounded-xl bg-emerald-500/20 flex items-center justify-center text-emerald-400 shrink-0">
                 <span class="relative flex h-3 w-3">
@@ -394,7 +427,7 @@
               </div>
             </div>
 
-            <!-- Server Status Radar -->
+            <!-- Kartu Server Status Radar -->
             <div class="flex items-center gap-3 px-4 py-3 rounded-2xl bg-gradient-to-r from-red-950/35 to-black/50 border border-red-500/30 shadow-inner">
               <div class="w-10 h-10 rounded-xl bg-red-500/20 flex items-center justify-center text-red-400 shrink-0">
                 <i class="fa-solid fa-satellite-dish animate-pulse"></i>
@@ -414,18 +447,19 @@
         </div>
       </section>
 
-      <!-- C. 5 TOMBOL DOWNLOAD & HOW TO PLAY -->
+      <!-- C. 5 TOMBOL DOWNLOAD & HOW TO PLAY PER PLATFORM -->
       <section class="rounded-3xl bg-[#121521]/90 border border-[#23283d] p-6 sm:p-7 shadow-xl">
         <div class="mb-5">
           <h2 class="font-display font-bold text-lg sm:text-xl text-white flex items-center gap-2.5">
             <i class="fa-solid fa-gamepad text-red-500"></i>
             <span>Download & How To Play</span>
           </h2>
-          <p class="text-xs sm:text-sm text-slate-400 mt-1">Pilih perangkat kamu di bawah ini untuk mendapatkan link & panduan cara pasang host/game.</p>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">Pilih perangkat kamu di bawah ini untuk mendapatkan link & panduan cara bermain.</p>
         </div>
 
+        <!-- Daftar 5 Tombol Berurutan ke Bawah -->
         <div id="platform-buttons-container" class="flex flex-col gap-3.5">
-          <!-- 1. Download Apk -->
+          <!-- Tombol 1: Download Apk -->
           <button type="button" data-platform="apk" class="platform-btn group w-full flex items-center justify-between p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-[#191e30] to-[#141826] hover:from-emerald-950/60 hover:to-[#191e30] border border-white/10 hover:border-emerald-500/50 transition-all duration-200 text-left cursor-pointer shadow-md">
             <div class="flex items-center gap-4">
               <div class="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-xl group-hover:scale-110 transition">
@@ -441,7 +475,7 @@
             </span>
           </button>
 
-          <!-- 2. Powrtunel -->
+          <!-- Tombol 2: Powrtunel -->
           <button type="button" data-platform="powertunnel" class="platform-btn group w-full flex items-center justify-between p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-[#191e30] to-[#141826] hover:from-sky-950/60 hover:to-[#191e30] border border-white/10 hover:border-sky-500/50 transition-all duration-200 text-left cursor-pointer shadow-md">
             <div class="flex items-center gap-4">
               <div class="w-12 h-12 rounded-xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-sky-400 text-xl group-hover:scale-110 transition">
@@ -457,15 +491,15 @@
             </span>
           </button>
 
-          <!-- 3. Ios/Surge -->
+          <!-- Tombol 3: Ios/surge -->
           <button type="button" data-platform="ios" class="platform-btn group w-full flex items-center justify-between p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-[#191e30] to-[#141826] hover:from-purple-950/60 hover:to-[#191e30] border border-white/10 hover:border-purple-500/50 transition-all duration-200 text-left cursor-pointer shadow-md">
             <div class="flex items-center gap-4">
               <div class="w-12 h-12 rounded-xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400 text-xl group-hover:scale-110 transition">
                 <i class="fa-brands fa-apple"></i>
               </div>
               <div>
-                <div class="font-display font-bold text-base sm:text-lg text-white group-hover:text-purple-300 transition">Ios/Surge</div>
-                <div class="text-xs text-slate-400">iPhone & iPad Host/Profile via Surge</div>
+                <div class="font-display font-bold text-base sm:text-lg text-white group-hover:text-purple-300 transition">Ios/surge</div>
+                <div class="text-xs text-slate-400">iPhone & iPad via Surge 5 Configuration</div>
               </div>
             </div>
             <span class="px-3 py-1.5 rounded-xl bg-purple-500/15 text-purple-300 text-xs font-semibold border border-purple-500/30">
@@ -473,7 +507,7 @@
             </span>
           </button>
 
-          <!-- 4. Windows -->
+          <!-- Tombol 4: Windows -->
           <button type="button" data-platform="windows" class="platform-btn group w-full flex items-center justify-between p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-[#191e30] to-[#141826] hover:from-blue-950/60 hover:to-[#191e30] border border-white/10 hover:border-blue-500/50 transition-all duration-200 text-left cursor-pointer shadow-md">
             <div class="flex items-center gap-4">
               <div class="w-12 h-12 rounded-xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center text-blue-400 text-xl group-hover:scale-110 transition">
@@ -481,7 +515,7 @@
               </div>
               <div>
                 <div class="font-display font-bold text-base sm:text-lg text-white group-hover:text-blue-300 transition">Windows</div>
-                <div class="text-xs text-slate-400">PC / Laptop Windows Hosts Setup</div>
+                <div class="text-xs text-slate-400">PC / Laptop Windows Host Setup</div>
               </div>
             </div>
             <span class="px-3 py-1.5 rounded-xl bg-blue-500/15 text-blue-300 text-xs font-semibold border border-blue-500/30">
@@ -489,7 +523,7 @@
             </span>
           </button>
 
-          <!-- 5. V-Host -->
+          <!-- Tombol 5: V-Host -->
           <button type="button" data-platform="vhost" class="platform-btn group w-full flex items-center justify-between p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-[#191e30] to-[#141826] hover:from-amber-950/60 hover:to-[#191e30] border border-white/10 hover:border-amber-500/50 transition-all duration-200 text-left cursor-pointer shadow-md">
             <div class="flex items-center gap-4">
               <div class="w-12 h-12 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 text-xl group-hover:scale-110 transition">
@@ -507,14 +541,14 @@
         </div>
       </section>
 
-      <!-- D. OWNER (char.png + iMeo Most Wanted) & MODERATOR -->
+      <!-- D. BAGIAN OWNER & MODERATOR -->
       <section class="rounded-3xl bg-[#121521]/90 border border-[#23283d] p-6 sm:p-7 shadow-xl">
         <div class="text-center mb-6">
           <span class="text-xs font-bold uppercase tracking-widest text-red-400">Leadership & Staff</span>
           <h2 class="font-display font-extrabold text-xl sm:text-2xl text-white mt-1">Owner & Moderator</h2>
         </div>
 
-        <!-- Kartu Owner -->
+        <!-- Kartu Utama Owner -->
         <div class="max-w-xs mx-auto mb-8">
           <div class="relative rounded-3xl bg-gradient-to-b from-red-950/50 via-[#171b2b] to-[#121521] border-2 border-red-500/50 p-6 text-center shadow-[0_0_35px_rgba(239,68,68,0.2)]">
             <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-600 text-white text-[11px] font-extrabold tracking-wider uppercase mb-4 shadow">
@@ -522,25 +556,27 @@
               <span>OWNER</span>
             </div>
 
+            <!-- Gambar Character Owner -->
             <div class="w-32 h-32 mx-auto rounded-2xl bg-black/70 border border-red-500/30 p-2 flex items-center justify-center overflow-hidden shadow-inner">
               <img src="char.png" alt="iMeo Most Wanted" class="w-full h-full object-contain pixelated" />
             </div>
 
+            <!-- Nama Owner di Bawah Gambar -->
             <h3 class="mt-4 font-display font-extrabold text-lg text-white tracking-wide">iMeo Most Wanted</h3>
             <p class="text-xs text-red-300/80 mt-1">Founder & Server Developer</p>
           </div>
         </div>
 
-        <!-- Daftar Moderator -->
+        <!-- Daftar Moderator (Dinamis dari Admin Panel) -->
         <div>
           <h3 class="text-xs font-bold uppercase tracking-widest text-slate-400 text-center mb-4">Moderator Team</h3>
           <div id="moderators-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-            <!-- Dirender via JS -->
+            <!-- Kartu Moderator dirender lewat JavaScript -->
           </div>
         </div>
       </section>
 
-      <!-- E. 4 GAMBAR EVENT & TOMBOL ACAK EVENT -->
+      <!-- E. GALERI 4 GAMBAR EVENT & TOMBOL ACAK EVENT -->
       <section class="rounded-3xl bg-[#121521]/90 border border-[#23283d] p-6 sm:p-7 shadow-xl">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
           <div>
@@ -548,19 +584,22 @@
             <h2 class="font-display font-extrabold text-xl sm:text-2xl text-white mt-0.5">Server Events</h2>
           </div>
 
+          <!-- Tombol Acak Event -->
           <button id="shuffle-events-btn" type="button" class="inline-flex items-center justify-center gap-2.5 px-5 py-3 rounded-2xl bg-gradient-to-r from-amber-500 to-red-600 hover:from-amber-400 hover:to-red-500 text-white font-bold text-sm shadow-lg transition transform active:scale-95 cursor-pointer">
             <i class="fa-solid fa-shuffle" id="shuffle-icon"></i>
             <span>Acak Event</span>
           </button>
         </div>
 
+        <!-- Grid 4 Gambar Event -->
         <div id="events-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <!-- 4 Kartu Event dirender via JS -->
+          <!-- 4 Kartu Event dirender lewat JavaScript -->
         </div>
       </section>
 
     </div>
 
+    <!-- Footer -->
     <footer class="max-w-4xl mx-auto px-4 mt-10 pt-6 border-t border-white/10 text-center text-xs text-slate-500 space-y-2">
       <p>&copy; 2026 <span class="text-slate-300 font-semibold">WANTED Private Server</span> — Created by iMeo Most Wanted.</p>
       <p>Not affiliated with Ubisoft or Growtopia.</p>
@@ -586,8 +625,9 @@
         </div>
       </div>
 
+      <!-- Kotak Link Download / Copy Host -->
       <div class="p-4 rounded-2xl bg-black/50 border border-white/10 mb-5">
-        <div class="text-xs text-slate-400 mb-1.5 font-medium">Link Download / Host / Konfigurasi:</div>
+        <div class="text-xs text-slate-400 mb-1.5 font-medium">Link Download / Host URL:</div>
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
           <input id="modal-platform-link-text" type="text" readonly class="w-full px-3 py-2 rounded-xl bg-[#0b0d14] border border-white/10 text-xs sm:text-sm text-sky-300 font-mono focus:outline-none" />
           <div class="flex items-center gap-2 shrink-0">
@@ -601,12 +641,15 @@
         </div>
       </div>
 
+      <!-- Langkah-langkah How to Play -->
       <div>
         <h4 class="text-sm font-bold text-white mb-3 flex items-center gap-2">
           <i class="fa-solid fa-list-check text-emerald-400"></i>
           <span>Langkah-Langkah Pemasangan:</span>
         </h4>
-        <ol id="modal-howto-steps" class="space-y-2.5 text-sm text-slate-300 list-decimal list-inside bg-[#0d101b] p-4 rounded-2xl border border-white/5"></ol>
+        <ol id="modal-howto-steps" class="space-y-2.5 text-sm text-slate-300 list-decimal list-inside bg-[#0d101b] p-4 rounded-2xl border border-white/5">
+          <!-- Diisi dinamis lewat JS -->
+        </ol>
       </div>
 
       <button id="close-howto-bottom" type="button" class="mt-6 w-full py-3 rounded-2xl bg-white/10 hover:bg-white/15 text-white font-semibold text-sm transition cursor-pointer">
@@ -624,7 +667,7 @@
         <i class="fa-solid fa-xmark"></i>
       </button>
 
-      <!-- Login View -->
+      <!-- FORM LOGIN ADMIN -->
       <div id="admin-login-view" class="py-4 max-w-sm mx-auto text-center">
         <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-red-500/20 border border-red-500/40 flex items-center justify-center text-red-400 text-2xl">
           <i class="fa-solid fa-lock"></i>
@@ -645,7 +688,7 @@
         </form>
       </div>
 
-      <!-- Dashboard View -->
+      <!-- DASHBOARD ADMIN PANEL (SETELAH LOGIN) -->
       <div id="admin-dashboard-view" class="hidden space-y-6">
         <div class="flex items-center justify-between border-b border-white/10 pb-4 pr-10">
           <div>
@@ -657,6 +700,7 @@
           </button>
         </div>
 
+        <!-- Tabs Navigasi Admin -->
         <div class="flex flex-wrap gap-2">
           <button type="button" data-admin-tab="links" class="admin-tab-btn px-4 py-2 rounded-xl bg-red-600 text-white text-xs font-bold cursor-pointer">
             1. Link Tombol & Discord
@@ -669,9 +713,9 @@
           </button>
         </div>
 
-        <!-- Tab 1: Links & Discord -->
+        <!-- TAB 1: UBAH LINK PADA SETIAP TOMBOL & INFO DISCORD -->
         <div id="admin-tab-links" class="admin-tab-content space-y-4">
-          <h4 class="font-bold text-sm text-white">Ubah Link Download / Host / Konfigurasi Setiap Tombol</h4>
+          <h4 class="font-bold text-sm text-white">Ubah Link Download / Host Setiap Tombol</h4>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label class="block text-xs text-slate-400 mb-1">Link Download Apk</label>
@@ -682,7 +726,7 @@
               <input id="edit-link-powertunnel" type="text" class="w-full px-3 py-2 rounded-xl bg-black/60 border border-white/15 text-xs text-white" />
             </div>
             <div>
-              <label class="block text-xs text-slate-400 mb-1">Link Ios/Surge (Profile / Host)</label>
+              <label class="block text-xs text-slate-400 mb-1">Link Ios/surge</label>
               <input id="edit-link-ios" type="text" class="w-full px-3 py-2 rounded-xl bg-black/60 border border-white/15 text-xs text-white" />
             </div>
             <div>
@@ -696,7 +740,7 @@
           </div>
 
           <div class="pt-3 border-t border-white/10 space-y-3">
-            <h4 class="font-bold text-sm text-white">Edit Bio, Invite Code, Status & Fallback Discord</h4>
+            <h4 class="font-bold text-sm text-white">Edit Live Discord Radar & Server Status</h4>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label class="block text-xs text-slate-400 mb-1">Discord Invite Code / Link</label>
@@ -726,7 +770,7 @@
           </button>
         </div>
 
-        <!-- Tab 2: Moderators -->
+        <!-- TAB 2: ADD MODERATOR (GAMBAR & NAMA) -->
         <div id="admin-tab-mods" class="admin-tab-content hidden space-y-4">
           <h4 class="font-bold text-sm text-white">Tambah Moderator Baru</h4>
           <form id="add-mod-form" class="p-4 rounded-2xl bg-black/40 border border-white/10 space-y-3">
@@ -741,7 +785,7 @@
               </div>
               <div>
                 <label class="block text-xs text-slate-300 mb-1">Atau URL Gambar Karakter</label>
-                <input id="new-mod-url" type="text" placeholder="char.png atau https://..." class="w-full px-3 py-2 rounded-xl bg-black/60 border border-white/15 text-xs text-white" />
+                <input id="new-mod-url" type="text" placeholder="https://..." class="w-full px-3 py-2 rounded-xl bg-black/60 border border-white/15 text-xs text-white" />
               </div>
             </div>
             <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs transition cursor-pointer">
@@ -751,23 +795,28 @@
 
           <div>
             <h5 class="text-xs font-semibold text-slate-400 mb-2">Daftar Moderator Saat Ini:</h5>
-            <div id="admin-mods-list" class="space-y-2"></div>
+            <div id="admin-mods-list" class="space-y-2">
+              <!-- List moderator di admin -->
+            </div>
           </div>
         </div>
 
-        <!-- Tab 3: 4 Events -->
+        <!-- TAB 3: KELOLA 4 GAMBAR & NAMA EVENT -->
         <div id="admin-tab-events" class="admin-tab-content hidden space-y-4">
           <h4 class="font-bold text-sm text-white">Ubah 4 Gambar & Nama Event</h4>
-          <div id="admin-events-editor" class="space-y-3"></div>
+          <div id="admin-events-editor" class="space-y-3">
+            <!-- 4 Form Slot Event dirender lewat JS -->
+          </div>
           <button id="save-events-btn" type="button" class="w-full py-3 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs transition cursor-pointer">
             Simpan Perubahan 4 Event
           </button>
         </div>
+
       </div>
     </div>
   </div>
 
-  <!-- Toast Notification -->
+  <!-- TOAST NOTIFICATION -->
   <div id="toast-box" class="fixed bottom-5 right-5 z-[110] transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
     <div class="flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-[#181d30] border border-emerald-500/50 text-white text-xs sm:text-sm font-semibold shadow-2xl">
       <i class="fa-solid fa-circle-check text-emerald-400"></i>
@@ -776,12 +825,88 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- JAVASCRIPT LOGIC                                                      -->
+  <!-- JAVASCRIPT LOGIKA INTERAKTIF, AUDIO FX, LOCALSTORAGE & ADMIN PANEL    -->
   <!-- ===================================================================== -->
   <script>
     (function () {
       // -------------------------------------------------------------------
-      // 1. AUDIO FX (SUARA ROBEK LAYAR & KLIK)
+      // 1. AUTO-PLAY MUSIK LATAR & ANIMASI HUJAN (TANPA TOMBOL KONTROL)
+      // -------------------------------------------------------------------
+      const bgMusicEl = document.getElementById('bg-music-audio');
+
+      function forcePlayMusic() {
+        if (!bgMusicEl) return;
+        bgMusicEl.muted = false;
+        bgMusicEl.volume = 0.7;
+        const promise = bgMusicEl.play();
+        if (promise && typeof promise.catch === 'function') {
+          promise.catch(() => {});
+        }
+      }
+
+      // Percobaan auto-play langsung & saat interaksi pertama
+      forcePlayMusic();
+      document.addEventListener('pointerdown', forcePlayMusic, { passive: true });
+      document.addEventListener('keydown', forcePlayMusic, { passive: true });
+
+      // Animasi Hujan di Canvas
+      const rainCanvas = document.getElementById('rain-canvas');
+      const rainCtx = rainCanvas ? rainCanvas.getContext('2d') : null;
+      let rainDrops = [];
+
+      function initRainDrops() {
+        if (!rainCanvas) return;
+        const count = Math.min(130, Math.max(55, Math.floor(window.innerWidth / 10)));
+        rainDrops = Array.from({ length: count }, () => ({
+          x: Math.random() * rainCanvas.width,
+          y: Math.random() * rainCanvas.height,
+          len: 10 + Math.random() * 16,
+          speed: 7 + Math.random() * 9,
+          drift: -1.4 - Math.random() * 1.2,
+          alpha: 0.18 + Math.random() * 0.25
+        }));
+      }
+
+      function resizeRainCanvas() {
+        if (!rainCanvas) return;
+        rainCanvas.width = window.innerWidth;
+        rainCanvas.height = window.innerHeight;
+        initRainDrops();
+      }
+
+      function renderRain() {
+        if (rainCanvas && rainCtx) {
+          rainCtx.clearRect(0, 0, rainCanvas.width, rainCanvas.height);
+          rainCtx.lineWidth = 1.2;
+          for (let i = 0; i < rainDrops.length; i++) {
+            const d = rainDrops[i];
+            rainCtx.strokeStyle = `rgba(186, 230, 253, ${d.alpha})`;
+            rainCtx.beginPath();
+            rainCtx.moveTo(d.x, d.y);
+            rainCtx.lineTo(d.x + d.drift * 2, d.y + d.len);
+            rainCtx.stroke();
+
+            d.x += d.drift;
+            d.y += d.speed;
+
+            if (d.y > rainCanvas.height + 20) {
+              d.y = -20;
+              d.x = Math.random() * (rainCanvas.width + 120);
+            }
+            if (d.x < -30) {
+              d.x = rainCanvas.width + 20;
+            }
+          }
+        }
+        requestAnimationFrame(renderRain);
+      }
+
+      window.addEventListener('resize', resizeRainCanvas);
+      resizeRainCanvas();
+      renderRain();
+
+      // -------------------------------------------------------------------
+      // 2. WEB AUDIO API (EFEK SUARA KLIK & SUARA ROBEK LAYAR)
       // -------------------------------------------------------------------
       let soundEnabled = true;
       let audioCtx = null;
@@ -848,18 +973,8 @@
         } catch (e) {}
       }
 
-      document.getElementById('sound-toggle-splash').addEventListener('click', (e) => {
-        e.stopPropagation();
-        soundEnabled = !soundEnabled;
-        document.getElementById('sound-icon-splash').className = soundEnabled
-          ? 'fa-solid fa-volume-high text-red-400'
-          : 'fa-solid fa-volume-xmark text-slate-500';
-        document.getElementById('sound-label-splash').textContent = soundEnabled ? 'Sound FX: ON' : 'Sound FX: OFF';
-        if (soundEnabled) playClickBeep(660);
-      });
-
       // -------------------------------------------------------------------
-      // 2. SPLASH SCREEN ROBEK & GERBANG DISCORD
+      // 3. SPLASH SCREEN ROBEK TERBELAH DUA & GERBANG DISCORD
       // -------------------------------------------------------------------
       const splashScreen = document.getElementById('splash-screen');
       const splashCenterUi = document.getElementById('splash-center-ui');
@@ -886,8 +1001,8 @@
         }, 28);
       }
 
-      function handleSplashTear(e) {
-        if (e && e.target && e.target.closest('#sound-toggle-splash')) return;
+      function handleSplashTear() {
+        forcePlayMusic();
         if (isTearingInProgress) return;
         isTearingInProgress = true;
 
@@ -895,7 +1010,7 @@
 
         splashCenterUi.style.transition = 'opacity 0.2s ease, transform 0.2s ease';
         splashCenterUi.style.opacity = '0';
-        splashCenterUi.style.transform = 'scale(1.06)';
+        splashCenterUi.style.transform = 'scale(1.08)';
         splashScreen.classList.add('slash-active');
 
         discordGate.classList.remove('hidden');
@@ -916,6 +1031,7 @@
       splashCenterUi.addEventListener('click', handleSplashTear);
 
       function enterMainHome() {
+        forcePlayMusic();
         playClickBeep(680);
         discordGate.classList.add('hidden');
         mainHome.classList.remove('hidden');
@@ -938,6 +1054,7 @@
         splashScreen.classList.remove('hidden', 'tearing', 'slash-active');
       });
 
+      // Toast Notification Helper
       let toastTimer = null;
       function showToast(msg) {
         const box = document.getElementById('toast-box');
@@ -954,9 +1071,9 @@
       }
 
       // -------------------------------------------------------------------
-      // 3. STATE DENGAN PATH ASET BERSIH: bg.png, logo.png, banner.gif, char.png
+      // 4. DATA DEFAULT & LOCALSTORAGE STATE
       // -------------------------------------------------------------------
-      const STORAGE_KEY = 'wanted_ps_data_v3';
+      const STORAGE_KEY = 'wanted_ps_data_v1';
 
       const defaultState = {
         discordInviteCode: "kX8z73cuBn",
@@ -981,35 +1098,36 @@
             icon: "fa-solid fa-shield-cat",
             link: "https://wanted-ps.my.id/host/powertunnel.txt",
             steps: [
-              "Download dan install aplikasi Powertunnel di perangkat Android kamu.",
+              "Download dan install aplikasi Powertunnel dari GitHub atau browser kamu.",
               "Salin Link Host URL Wanted PS di atas menggunakan tombol 'Copy'.",
               "Buka Powertunnel > klik ikon Garis Tiga (Menu) > pilih 'Plugins'.",
               "Klik ikon Gear (Settings) di samping 'Hosts', lalu tempel (Paste) URL Host Wanted PS pada kolom Host URL.",
-              "Kembali ke beranda Powertunnel dan tekan tombol 'CONNECT' hingga aktif, lalu buka Growtopia."
+              "Kembali ke halaman utama Powertunnel dan tekan tombol 'CONNECT' hingga status berubah menjadi Connected, lalu buka Growtopia."
             ]
           },
           ios: {
-            title: "Ios/Surge (iPhone & iPad)",
+            title: "Ios/surge (iPhone & iPad)",
             icon: "fa-brands fa-apple",
             link: "https://wanted-ps.my.id/host/surge5.conf",
             steps: [
-              "Download dan buka aplikasi 'Surge' (Surge 5) di iPhone atau iPad kamu.",
-              "Salin Link Profile / Host / Konfigurasi Surge di atas menggunakan tombol 'Copy'.",
-              "Di aplikasi Surge, buka tab 'Profile' / 'Config' > pilih 'Import Profile from URL' atau tempel konfigurasi host Wanted PS.",
-              "Simpan konfigurasi/profile yang sudah diimpor, lalu aktifkan toggle / tekan 'Start' dan izinkan pemasangan VPN/Profile iOS.",
-              "Setelah Surge aktif terhubung, buka aplikasi Growtopia untuk terhubung ke Wanted Private Server."
+              "Buka App Store di iPhone/iPad kamu dan download aplikasi 'Surge 5'.",
+              "Salin Link Profile / Config Surge di atas dengan menekan tombol 'Copy'.",
+              "Buka aplikasi Surge 5 > pilih 'Import' > 'Download Profile from URL'.",
+              "Tempelkan URL yang sudah disalin, lalu tekan 'Done' dan pilih profil Wanted PS.",
+              "Tekan tombol 'Start' / aktifkan izin VPN di iOS, kemudian buka game Growtopia."
             ]
           },
           windows: {
             title: "Windows (PC / Laptop)",
             icon: "fa-brands fa-windows",
-            link: "152.42.180.99 www.growtopia1.com\n152.42.180.99 www.growtopia2.com",
+            link: "152.42.180.99 www.growtopia1.com
+152.42.180.99 www.growtopia2.com",
             steps: [
               "Tekan tombol Windows di keyboard, ketik 'Notepad', klik kanan lalu pilih 'Run as Administrator'.",
-              "Di dalam Notepad, klik File > Open, lalu arahkan ke folder: C:\\Windows\\System32\\drivers\\etc",
+              "Di dalam Notepad, klik File > Open, lalu arahkan ke folder: C:\Windows\System32\drivers\etc",
               "Ubah filter file di pojok kanan bawah dari 'Text Documents (*.txt)' menjadi 'All Files (*.*)'.",
-              "Buka file bernama 'hosts', lalu tempelkan (Paste) baris IP Server Wanted PS di bagian paling bawah.",
-              "Tekan Ctrl + S untuk menyimpan perubahan, tutup Notepad, dan jalankan Growtopia di Windows."
+              "Buka file bernama 'hosts', lalu tempelkan (Paste) IP Server Wanted PS di baris paling bawah.",
+              "Tekan Ctrl + S untuk menyimpan, tutup Notepad, dan jalankan Growtopia di PC kamu."
             ]
           },
           vhost: {
@@ -1017,11 +1135,11 @@
             icon: "fa-solid fa-server",
             link: "https://wanted-ps.my.id/host/wanted-vhost.txt",
             steps: [
-              "Download aplikasi 'Virtual Hosts' dan unduh file host (.txt) Wanted PS melalui tombol di atas.",
+              "Download aplikasi 'Virtual Hosts' APK dan unduh juga file host (.txt) Wanted PS melalui tombol di atas.",
               "Buka aplikasi Virtual Hosts di HP Android kamu.",
               "Klik tombol 'SELECT HOSTS FILE' pada aplikasi Virtual Hosts.",
-              "Cari dan pilih file host (.txt) Wanted PS yang sudah kamu download.",
-              "Pastikan tombol lingkaran besar berubah menjadi HIJAU (aktif), lalu buka Growtopia."
+              "Cari dan pilih file 'wanted-vhost.txt' yang berada di folder Download.",
+              "Pastikan tombol lingkaran besar berubah menjadi warna HIJAU (aktif), lalu buka Growtopia."
             ]
           }
         },
@@ -1087,7 +1205,7 @@
       let appState = loadState();
 
       // -------------------------------------------------------------------
-      // 4. LIVE DISCORD API & RENDER BERANDA
+      // 5. LIVE DISCORD API & RENDER DATA BERANDA
       // -------------------------------------------------------------------
       function extractInviteCode(input) {
         if (!input) return 'kX8z73cuBn';
@@ -1193,6 +1311,7 @@
         });
       }
 
+      // Tombol Acak Event
       document.getElementById('shuffle-events-btn').addEventListener('click', () => {
         playClickBeep(620);
         const icon = document.getElementById('shuffle-icon');
@@ -1213,10 +1332,12 @@
       });
 
       // -------------------------------------------------------------------
-      // 5. MODAL HOW TO PLAY PER PLATFORM
+      // 6. MODAL HOW TO PLAY PER TOMBOL PLATFORM
       // -------------------------------------------------------------------
       const howtoModal = document.getElementById('howto-modal');
-      document.querySelectorAll('.platform-btn').forEach((btn) => {
+      const platformButtons = document.querySelectorAll('.platform-btn');
+
+      platformButtons.forEach((btn) => {
         btn.addEventListener('click', () => {
           playClickBeep(580);
           const key = btn.getAttribute('data-platform');
@@ -1254,14 +1375,14 @@
         input.setSelectionRange(0, 99999);
         document.execCommand('copy');
         playClickBeep(740);
-        showToast("Link / Host / Konfigurasi berhasil disalin!");
+        showToast("Link / Host berhasil disalin!");
       });
 
       document.getElementById('close-howto-modal').addEventListener('click', () => howtoModal.classList.add('hidden'));
       document.getElementById('close-howto-bottom').addEventListener('click', () => howtoModal.classList.add('hidden'));
 
       // -------------------------------------------------------------------
-      // 6. ADMIN PANEL (PASSWORD: WantedAdm.pnl)
+      // 7. PANEL ADMIN (PASSWORD: WantedAdm.pnl)
       // -------------------------------------------------------------------
       const ADMIN_PASSWORD = "WantedAdm.pnl";
       let isAdminLoggedIn = false;
@@ -1359,7 +1480,7 @@
         saveState();
         renderAllHomeContent();
         playClickBeep(760);
-        showToast("Link tombol & pengaturan Discord berhasil diperbarui!");
+        showToast("Link tombol & Live Discord Radar berhasil diperbarui!");
       });
 
       function readImageFile(file) {
@@ -1474,8 +1595,8 @@
                 <input id="edit-ev-file-${idx}" type="file" accept="image/*" class="w-full text-[11px] text-slate-300 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:bg-amber-600 file:text-white cursor-pointer" />
               </div>
               <div>
-                <label class="block text-[11px] text-slate-400 mb-1">Atau URL / Path Gambar</label>
-                <input id="edit-ev-url-${idx}" type="text" value="${ev.image.startsWith('data:') ? '' : escapeHtml(ev.image)}" placeholder="bg.png atau https://..." class="w-full px-3 py-1.5 rounded-xl bg-black/60 border border-white/15 text-xs text-white" />
+                <label class="block text-[11px] text-slate-400 mb-1">Atau URL Gambar</label>
+                <input id="edit-ev-url-${idx}" type="text" value="${ev.image.startsWith('data:') ? '' : escapeHtml(ev.image)}" placeholder="https://..." class="w-full px-3 py-1.5 rounded-xl bg-black/60 border border-white/15 text-xs text-white" />
               </div>
             </div>
           `;
@@ -1514,11 +1635,12 @@
           .replace(/"/g, '&quot;');
       }
 
+      // Inisialisasi Awal
       window.addEventListener('DOMContentLoaded', () => {
         renderAllHomeContent();
+        forcePlayMusic();
       });
     })();
   </script>
 </body>
-</html>
-```
+  </html>
