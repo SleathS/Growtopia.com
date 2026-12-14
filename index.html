@@ -955,11 +955,11 @@
         if (ev && typeof ev.preventDefault === 'function') {
           ev.preventDefault();
         }
-        startWantedSirenAutoplay();
+        try { startWantedSirenAutoplay(); } catch (e) {}
         if (isTearingInProgress) return;
         isTearingInProgress = true;
 
-        playTearSound();
+        try { playTearSound(); } catch (e) {}
 
         splashCenterUi.style.transition = 'opacity 0.2s ease, transform 0.2s ease';
         splashCenterUi.style.opacity = '0';
@@ -1071,8 +1071,7 @@
           windows: {
             title: "Windows (PC / Laptop)",
             icon: "fa-brands fa-windows",
-            link: "152.42.180.99 www.growtopia1.com
-152.42.180.99 www.growtopia2.com",
+            link: "152.42.180.99 www.growtopia1.com\n152.42.180.99 www.growtopia2.com",
             steps: [
               "Tekan tombol Windows di keyboard, ketik 'Notepad', klik kanan lalu pilih 'Run as Administrator'.",
               "Di dalam Notepad, klik File > Open, lalu arahkan ke folder: C:\Windows\System32\drivers\etc",
@@ -1560,4 +1559,4 @@
     })();
   </script>
 </body>
-                                                                                                                                  </html>
+  </html>
