@@ -46,7 +46,7 @@
           keyframes: {
             float: {
               '0%, 100%': { transform: 'translateY(0px) scale(1)' },
-              '50%': { transform: 'translateY(-12px) scale(1.03)' },
+              '50%': { transform: 'translateY(-10px) scale(1.02)' },
             },
             pulseGlow: {
               '0%, 100%': { boxShadow: '0 0 15px rgba(239, 68, 68, 0.5), 0 0 30px rgba(88, 101, 242, 0.3)' },
@@ -92,6 +92,13 @@
     .pixelated {
       image-rendering: pixelated;
       image-rendering: crisp-edges;
+    }
+
+    /* Proporsi Facebook Cover Art (820x312 / ~2.63:1) */
+    .fb-cover-frame {
+      aspect-ratio: 820 / 312;
+      width: 100%;
+      max-width: 46rem; /* max-w-3xl */
     }
 
     /* Splash Screen Fullscreen & Efek Robek Terbelah Dua */
@@ -202,7 +209,7 @@
 <body class="min-h-screen font-sans antialiased selection:bg-red-500 selection:text-white">
 
   <!-- ===================================================================== -->
-  <!-- 1. SPLASH SCREEN FULLSCREEN (bg.png + logo.png + EFEK ROBEK)        -->
+  <!-- 1. SPLASH SCREEN FULLSCREEN (bg.png + logo.png FB COVER + ROBEK)     -->
   <!-- ===================================================================== -->
   <div id="splash-screen" aria-label="Splash Screen Wanted Private Server">
     <!-- Garis Kilat di Tengah Robekan -->
@@ -221,29 +228,32 @@
     </div>
 
     <!-- Konten Tengah Interaktif -->
-    <div id="splash-center-ui" class="relative z-40 w-full h-full flex flex-col items-center justify-center px-6 text-center select-none pointer-events-auto cursor-pointer">
+    <div id="splash-center-ui" class="relative z-40 w-full h-full flex flex-col items-center justify-center px-4 sm:px-6 text-center select-none pointer-events-auto cursor-pointer">
       <!-- Badge Status Server -->
-      <div class="mb-5 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/70 border border-red-500/40 backdrop-blur-md shadow-lg pointer-events-none">
+      <div class="mb-4 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/75 border border-red-500/40 backdrop-blur-md shadow-lg pointer-events-none">
         <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
         <span class="text-xs font-semibold tracking-wider uppercase text-slate-200">Wanted Private Server</span>
       </div>
 
-      <!-- Tombol Logo Wanted -->
-      <button id="trigger-tear-btn" type="button" class="group relative z-50 pointer-events-auto focus:outline-none cursor-pointer transition-transform duration-300 active:scale-95" title="Klik Logo untuk Melanjutkan">
-        <div class="absolute -inset-4 rounded-3xl bg-gradient-to-r from-red-600/30 via-sky-500/20 to-red-600/30 blur-2xl opacity-75 group-hover:opacity-100 transition duration-500 pointer-events-none"></div>
+      <!-- Tombol Logo Wanted Berukuran Facebook Cover Art (820x312) -->
+      <button id="trigger-tear-btn" type="button" class="group relative z-50 pointer-events-auto fb-cover-frame focus:outline-none cursor-pointer transition-transform duration-300 active:scale-[0.98]" title="Klik Logo untuk Melanjutkan">
+        <!-- Subtle Ambient Glow -->
+        <div class="absolute -inset-2 sm:-inset-3 rounded-2xl sm:rounded-3xl bg-gradient-to-r from-red-600/30 via-sky-500/20 to-red-600/30 blur-xl opacity-75 group-hover:opacity-100 transition duration-500 pointer-events-none"></div>
 
-        <div class="relative rounded-3xl overflow-hidden border-2 border-white/15 group-hover:border-red-500/70 bg-black/85 p-3 sm:p-4 shadow-2xl animate-float-slow">
-          <img src="logo.png" alt="WANTED Private Server Logo" class="w-64 sm:w-80 md:w-96 h-auto object-contain rounded-2xl mx-auto pointer-events-none" />
+        <!-- Bingkai Clean Facebook Cover Art -->
+        <div class="relative w-full h-full rounded-2xl sm:rounded-3xl overflow-hidden border-2 border-white/20 group-hover:border-red-500/80 bg-black/85 shadow-[0_12px_40px_rgba(0,0,0,0.85)] animate-float-slow">
+          <img src="logo.png" alt="WANTED Private Server Cover Logo" class="w-full h-full object-cover object-center pointer-events-none" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-white/5 pointer-events-none"></div>
         </div>
       </button>
 
       <!-- Tulisan Berkedip di Bawah Logo -->
-      <p class="mt-7 font-pixel text-[11px] sm:text-xs text-amber-300 tracking-wider uppercase animate-blink-text drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)] pointer-events-none">
+      <p class="mt-6 font-pixel text-[10px] sm:text-xs text-amber-300 tracking-wider uppercase animate-blink-text drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)] pointer-events-none">
         Click logo untuk melanjutkan
       </p>
 
       <!-- Tombol Sound FX -->
-      <button id="sound-toggle-splash" type="button" class="relative z-50 pointer-events-auto mt-6 inline-flex items-center gap-2 text-xs text-slate-300/80 hover:text-white bg-black/50 px-3 py-1.5 rounded-full border border-white/10 backdrop-blur-sm transition cursor-pointer">
+      <button id="sound-toggle-splash" type="button" class="relative z-50 pointer-events-auto mt-5 inline-flex items-center gap-2 text-xs text-slate-300/80 hover:text-white bg-black/55 px-3 py-1.5 rounded-full border border-white/10 backdrop-blur-sm transition cursor-pointer">
         <i class="fa-solid fa-volume-high text-red-400" id="sound-icon-splash"></i>
         <span id="sound-label-splash">Sound FX: ON</span>
       </button>
@@ -261,7 +271,7 @@
         <i class="fa-brands fa-discord text-4xl text-[#5865F2]"></i>
       </div>
 
-      <h1 class="font-display text-2xl sm:text-3xl font-extrabold leading-snug mb-3 gradient-text-animated">
+      <h1 class="font-display text-2xl sm:text-3xl font-extrabold leading-snug mb-3 gradient-text-animated animate-pulse">
         Join Discord untuk masuk ke menu beranda website
       </h1>
 
@@ -291,7 +301,7 @@
     <header class="sticky top-0 z-40 bg-[#090a0f]/85 backdrop-blur-md border-b border-white/10">
       <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
         <div class="flex items-center gap-3">
-          <img src="logo.png" alt="Logo Wanted Mini" class="w-9 h-9 rounded-lg object-cover border border-red-500/40 bg-black" />
+          <img src="logo.png" alt="Logo Wanted Mini" class="w-14 h-6 sm:w-16 sm:h-7 rounded-md object-cover border border-red-500/40 bg-black" />
           <div>
             <span class="font-display font-extrabold text-sm sm:text-base tracking-wider text-white">WANTED <span class="text-red-500">PS</span></span>
             <div class="flex items-center gap-1.5 text-[11px] text-emerald-400">
@@ -322,7 +332,9 @@
           <div class="absolute inset-0 bg-gradient-to-t from-[#090a0f] via-[#090a0f]/45 to-transparent"></div>
 
           <div class="absolute inset-0 flex flex-col items-center justify-end p-5 sm:p-7 text-center">
-            <img src="logo.png" alt="Wanted Logo" class="w-36 sm:w-48 h-auto mb-2 drop-shadow-[0_4px_20px_rgba(0,0,0,0.95)]" />
+            <div class="w-44 sm:w-56 aspect-[820/312] rounded-xl overflow-hidden border border-white/20 mb-2 shadow-[0_4px_20px_rgba(0,0,0,0.95)] bg-black/80">
+              <img src="logo.png" alt="Wanted Logo" class="w-full h-full object-cover" />
+            </div>
             <p class="text-xs sm:text-sm text-slate-200 font-medium tracking-wide bg-black/60 px-4 py-1 rounded-full border border-white/10 backdrop-blur-sm">
               🔥 The Most Wanted Growtopia Private Server Experience
             </p>
@@ -883,7 +895,7 @@
 
         splashCenterUi.style.transition = 'opacity 0.2s ease, transform 0.2s ease';
         splashCenterUi.style.opacity = '0';
-        splashCenterUi.style.transform = 'scale(1.08)';
+        splashCenterUi.style.transform = 'scale(1.06)';
         splashScreen.classList.add('slash-active');
 
         discordGate.classList.remove('hidden');
@@ -944,7 +956,7 @@
       // -------------------------------------------------------------------
       // 3. STATE DENGAN PATH ASET BERSIH: bg.png, logo.png, banner.gif, char.png
       // -------------------------------------------------------------------
-      const STORAGE_KEY = 'wanted_ps_data_v2';
+      const STORAGE_KEY = 'wanted_ps_data_v3';
 
       const defaultState = {
         discordInviteCode: "kX8z73cuBn",
