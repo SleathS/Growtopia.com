@@ -785,11 +785,6 @@
 
       // Coba putar otomatis seawal mungkin tanpa tombol play
       startWantedSirenAutoplay();
-      setInterval(() => {
-        if (bgMusicEl && bgMusicEl.paused) {
-          startWantedSirenAutoplay();
-        }
-      }, 1500);
 
       // Pemicu cadangan otomatis pada interaksi pertama apa pun (sentuh, klik, scroll, gerak jari/mouse, atau tombol)
       ['pointerdown', 'touchstart', 'click', 'scroll', 'wheel', 'keydown'].forEach((evtName) => {
@@ -800,11 +795,25 @@
         }, { passive: true });
       });
 
+      function stopWantedSirenImmediately() {
+        if (!bgMusicEl) return;
+        try {
+          bgMusicEl.pause();
+          bgMusicEl.currentTime = 0;
+        } catch (e) {}
+      }
+
       document.addEventListener('visibilitychange', () => {
-        if (!document.hidden && bgMusicEl && bgMusicEl.paused) {
+        if (document.hidden) {
+          stopWantedSirenImmediately();
+        } else if (document.hasFocus()) {
           startWantedSirenAutoplay();
         }
       });
+
+      window.addEventListener('pagehide', stopWantedSirenImmediately);
+      window.addEventListener('beforeunload', stopWantedSirenImmediately);
+      window.addEventListener('blur', stopWantedSirenImmediately);
 
       const rainCanvas = document.getElementById('rain-canvas');
       const rainCtx = rainCanvas ? rainCanvas.getContext('2d') : null;
